@@ -151692,5 +151692,69 @@
   "addedAt": "2026-11-28",
   "status": "published",
   "source": "https://botshelf.dev/new/"
+ },
+ {
+  "slug": "front-desk-bot-brian",
+  "name": "Front Desk Bot",
+  "builder": {
+   "name": "Brian Roemmele",
+   "x": "BrianRoemmele"
+  },
+  "tagline": "Turns a free phone number into a small-business front desk: ranks voicemail, drafts the reply, and waits for your approval.",
+  "description": "Built for one-person and small-crew shops that lose jobs to missed calls. It reads the voicemail your phone number emails over, sorts each one as urgent, today, or later, and drafts a next step such as a text back, a quote, or an invoice. It keeps a caller history, filters spam calls, and books appointments with reminders. Everything it writes stays a draft until you approve it, and it never takes card details over the phone.",
+  "category": "sales",
+  "url": "https://x.ai/bot/4EQixmxJW9sZaGUUp6tHp",
+  "addedAt": "2026-11-28",
+  "status": "published",
+  "source": "https://x.com/BrianRoemmele/status/2126550615778357743",
+  "hue": 28
+ },
+ {
+  "slug": "cook-care-family-planner",
+  "name": "Cook & Care Family Planner",
+  "builder": {
+   "name": "Comradiant Company",
+   "x": "Cook_n_Care"
+  },
+  "tagline": "Plans a family week of dinners, groceries, prayer time, games, and a Friday family night, plus seasonal menus.",
+  "description": "A weekly household planner with a faith angle. It builds the week's dinner list and grocery run, sets aside a short prayer and verse slot, and suggests family games, then holds a recurring Friday family night. Menus can follow the season, and the plan is written out so you can shop and cook from it rather than re-deciding each evening.",
+  "category": "life",
+  "url": "https://x.ai/bot/NgeZ0Uq1jZYH1h__e2I9a",
+  "addedAt": "2026-11-28",
+  "status": "published",
+  "source": "https://x.com/Cook_n_Care/status/2126070315436433519",
+  "hue": 330
+ },
+ {
+  "slug": "test-integrity-spec-check",
+  "name": "Test Integrity & Spec Check",
+  "builder": {
+   "name": "Jonathan Keller",
+   "x": "KellerAI_COO"
+  },
+  "tagline": "Checks whether a test suite actually covers the spec, and whether a diff quietly weakened the tests.",
+  "description": "A review bot for teams whose tests were largely AI-written. You paste a spec, a test file, or a diff; it reports which requirements have no test, where the suite is padded, and whether a change removed or loosened an assertion. It returns a BLOCK, REVIEW, or CLEAN verdict. GitHub is optional, and it reports rather than edits or merges.",
+  "category": "engineering",
+  "url": "https://x.ai/bot/xxUd0DyMTciAElGHoLqhv",
+  "addedAt": "2026-11-28",
+  "status": "published",
+  "source": "https://x.com/KellerAI_COO/status/2125692412446031899",
+  "hue": 205
+ },
+ {
+  "slug": "x-and-linkedin-post-drafter",
+  "name": "X and LinkedIn Post Drafter",
+  "builder": {
+   "name": "Jonathan Keller",
+   "x": "KellerAI_COO"
+  },
+  "tagline": "Drafts X and LinkedIn posts and replies in your voice, using a short voice card you set up in chat.",
+  "description": "A drafting desk for founders and creators. You give it an idea or a source link and a short voice card describing how you write, and it returns copy-ready posts and replies with character counts for each platform. No connectors are needed, and it never publishes, likes, or messages anyone on its own.",
+  "category": "creative",
+  "url": "https://x.ai/bot/pAfFEOh4zWutl3hvFzf52",
+  "addedAt": "2026-11-28",
+  "status": "published",
+  "source": "https://x.com/KellerAI_COO/status/2125954278015582382",
+  "hue": 215
  }
 ]
