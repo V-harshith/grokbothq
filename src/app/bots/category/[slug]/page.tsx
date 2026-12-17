@@ -6,7 +6,7 @@ import { AdSlotCard } from "@/components/ad-slot";
 import { Breadcrumbs, SectionHeader } from "@/components/ui";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { botsByCategory } from "@/data/bots";
+import { botsByCategory, isIndexable } from "@/data/bots";
 import { categories, categoryMap } from "@/data/categories";
 import { SITE } from "@/data/site";
 import { combos } from "@/data/combos";
@@ -45,13 +45,16 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   const list = botsByCategory(category.slug);
+  // Cap the page: rendering thousands of cards made 3-7 MB HTML files. Reviewed (indexable) bots first.
+  const SHOWN = 60;
+  const shown = [...list.filter(isIndexable), ...list.filter((b) => !isIndexable(b))].slice(0, SHOWN);
   const relatedCombos = combos.filter((c) => c.botSlugs.some((s) => list.some((b) => b.slug === s)));
 
   return (
     <div className="container-x max-w-5xl py-12">
       <JsonLd
         data={[
-          botListJsonLd(list, `/bots/category/${category.slug}`),
+          botListJsonLd(shown, `/bots/category/${category.slug}`),
           faqJsonLd(category.faqs, { dateModified: SITE.lastUpdated }),
           collectionPageJsonLd(`${category.name} Grok bots`, category.intro, `/bots/category/${category.slug}`),
           breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Bots", path: "/bots" }, { name: category.name, path: `/bots/category/${category.slug}` }]),
@@ -68,14 +71,23 @@ export default async function CategoryPage({ params }: Props) {
       </header>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {list.slice(0, 3).map((bot) => (
+        {shown.slice(0, 3).map((bot) => (
           <BotCard key={bot.slug} bot={bot} />
         ))}
-        {list.length >= 3 && <AdSlotCard />}
-        {list.slice(3).map((bot) => (
+        {shown.length >= 3 && <AdSlotCard />}
+        {shown.slice(3).map((bot) => (
           <BotCard key={bot.slug} bot={bot} />
         ))}
       </div>
+      {list.length > shown.length && (
+        <p className="mt-6 text-sm text-muted">
+          Showing {shown.length} of {list.length}.{" "}
+          <Link href="/bots" className="underline">
+            Browse the full directory
+          </Link>
+          .
+        </p>
+      )}
 
       {relatedCombos.length > 0 && (
         <section className="mt-14">

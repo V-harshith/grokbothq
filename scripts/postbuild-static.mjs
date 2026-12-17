@@ -21,12 +21,22 @@ function walk(dir, files = []) {
   return files;
 }
 
-// An RSC payload starts with a hex row id and a colon ("0:", "1:I[...]"). Real text files
+// An RSC payload starts with a hex row id and a colon ("0:", "1:I[...]"), or a bare colon
+// (":HL[...]"). Real text files
 // (robots.txt, llms.txt, the IndexNow key file) do not.
 const isRscPayload = (file) => {
   if (!file.endsWith(".txt")) return false;
   const head = readFileSync(file, { encoding: "utf8" }).slice(0, 24);
-  return /^[0-9a-f]+:/.test(head);
+  return /^[0-9a-f]*:/.test(head);
+};
+
+// Remove directories left empty once their payloads are gone.
+const pruneEmpty = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) pruneEmpty(p);
+  }
+  if (dir !== OUT && readdirSync(dir).length === 0) rmSync(dir, { recursive: true });
 };
 
 let removed = 0;
@@ -45,6 +55,7 @@ for (const f of files) {
 }
 
 console.log(`postbuild: removed ${removed} RSC payload files`);
+pruneEmpty(OUT);
 console.log(`postbuild: ${files.length} files in out/, largest ${largest.file} (${(largest.size / 1024 / 1024).toFixed(2)} MiB)`);
 
 if (files.length > MAX_FILES) {

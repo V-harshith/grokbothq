@@ -15,6 +15,8 @@ type PageMetaInput = {
   publishedTime?: string;
   tags?: string[];
   keywords?: string[];
+  /** Path of this page's share image; defaults to the site-wide /opengraph-image. */
+  image?: string;
 };
 
 /** Every page ships these; page-specific keywords merge on top. */
@@ -25,8 +27,9 @@ function mergeKeywords(...groups: (string[] | undefined)[]): string[] {
 }
 
 /** Standard metadata block: canonical, keywords, OG, Twitter. OG images come from app/opengraph-image. */
-export function pageMetadata({ title, description, path, type = "website", publishedTime, tags, keywords }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, type = "website", publishedTime, tags, keywords, image = "/opengraph-image" }: PageMetaInput): Metadata {
   const url = absUrl(path);
+  const imageUrl = absUrl(image);
   const allKeywords = mergeKeywords(keywords, tags, BASE_KEYWORDS);
   return {
     title,
@@ -42,12 +45,14 @@ export function pageMetadata({ title, description, path, type = "website", publi
       locale: SITE.locale,
       ...(publishedTime ? { publishedTime } : {}),
       tags: allKeywords,
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       site: SITE.twitter,
+      images: [imageUrl],
     },
   };
 }

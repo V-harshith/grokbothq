@@ -4,7 +4,7 @@
   // Every page is a pre-built file in out/ (next build with output: "export"). Requests for static
   // assets are free and do not count against the Workers request or CPU limits.
   "name": "grokbothq",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-11-01",
   "routes": [
     { "pattern": "grokbothq.xyz", "custom_domain": true }
   ],

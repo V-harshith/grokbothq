@@ -1,10 +1,16 @@
 import { ImageResponse } from "next/og";
-import { guideMap } from "@/data/guides";
+import { guideMap, guides } from "@/data/guides";
 import { SITE } from "@/data/site";
 
 export const alt = "GrokBot HQ guide";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return guides.map((g) => ({ slug: g.slug }));
+}
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

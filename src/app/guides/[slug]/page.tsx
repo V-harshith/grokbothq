@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: guide.seoTitle,
     description: guide.description,
     path: `/guides/${guide.slug}`,
+    image: `/guides/${guide.slug}/opengraph-image`,
     type: "article",
     publishedTime: guide.updatedAt,
     tags: guide.tags,
