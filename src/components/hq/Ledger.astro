@@ -1,0 +1,7 @@
+---
+import type { TemplateDoc } from '../../lib/templates';
+import BotRow from './BotRow.astro';
+interface Props { docs: TemplateDoc[]; showAdd?: boolean }
+const { docs, showAdd } = Astro.props;
+---
+<ul class="hq-ledger">{docs.map((doc) => <BotRow doc={doc} showAdd={showAdd} />)}</ul>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import Faq from '../../components/hq/Faq.astro';
+import Newsletter from '../../components/hq/Newsletter.astro';
+import { HUBS, bots, botsWithTag, setFacts, hubUrl, stats, fmtDate, n, templateUrlOf } from '../../lib/hq';
+import { META, breadcrumbList, webPage } from '../../lib/seo';
+
+const all = await bots();
+const s = stats(all);
+const rows = HUBS.filter((h) => h.group === 'job' || h.group === 'topic')
+  .map((h) => { const set = botsWithTag(all, h.tag); return { ...h, set, f: setFacts(set) }; })
+  .filter((r) => r.f.count >= 12)
+  .sort((a, b) => b.f.count - a.f.count);
+const pct = (x: number) => `${Math.round((x / all.length) * 100)}%`;
+const top = rows.slice(0, 5);
+const faq = [
+  { q: 'What are Grok bots used for most?', a: `Counted across ${n(all.length)} shared bots, the biggest groups are ${top.map((r) => `${r.topic} (${n(r.f.count)})`).join(', ')}. Many bots fall into more than one group.` },
+  { q: 'Can a Grok bot run on a schedule?', a: `Yes. A bot can have routines, such as a daily brief or a weekly report. ${n(s.scheduled)} of the bots here are built around a schedule. <a href="/categories/scheduled/">See them</a>.` },
+  { q: 'Where can I find Grok bot ideas?', a: 'Every use case below links to real bots that people shared on X. Open one, read what it does, and either add it as is or use it as a starting point for your own.' },
+  { q: 'How were these counts made?', a: `Each bot is filed into categories from its own name and description when it is added. The numbers on this page were counted on ${fmtDate(s.latest)} and update every time the site is rebuilt.` },
+];
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Use cases' }];
+const graph = [
+  webPage('/use-cases/', META.useCases.title, META.useCases.description),
+  breadcrumbList(crumbs),
+  { '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<BaseLayout title={META.useCases.title} description={META.useCases.description} graph={graph}>
+  <article class="hq-wrap" style="padding-block: 2.5rem 0">
+    <Crumbs items={crumbs} />
+    <p class="hq-kicker mt-5"><b>Counted from {n(all.length)} bots</b> · {fmtDate(s.latest)}</p>
+    <h1 class="hq-h1 mt-3" style="font-size: clamp(2.1rem, 4.6vw, 3.6rem); max-inline-size: 18ch">Grok bot use cases: what people actually build</h1>
+    <p class="mt-6" style="max-inline-size:68ch;font-size:1.1rem;line-height:1.7">
+      <strong>The most common Grok bot use cases are {top.slice(0, 3).map((r) => r.topic).join(', ')}.</strong> That is from counting {n(all.length)} bots that {n(s.creators)} people shared publicly on X, not from a survey. {n(s.scheduled)} of them ({pct(s.scheduled)}) run on a schedule, like a morning brief; the rest do a job when you ask. Below is every use case with its count and three real bots you can open.
+    </p>
+
+    <div class="mt-10" style="overflow-x:auto">
+      <table style="inline-size:100%;border-collapse:collapse;font-size:0.95rem;min-inline-size:560px">
+        <thead><tr style="border-block-end:1px solid var(--color-text);text-align:left">
+          <th class="hq-kicker" style="padding:0.6rem 0.5rem 0.6rem 0">Use case</th>
+          <th class="hq-kicker" style="padding:0.6rem 0.5rem;text-align:right">Bots</th>
+          <th class="hq-kicker" style="padding:0.6rem 0.5rem;text-align:right">Share</th>
+          <th class="hq-kicker" style="padding:0.6rem 0.5rem">Most used tools</th>
+        </tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr style="border-block-end:1px solid var(--color-border)">
+              <td style="padding:0.6rem 0.5rem 0.6rem 0"><a class="hq-link" href={`#${r.tag}`}>{r.topic.replace(/^./, (c) => c.toUpperCase())}</a></td>
+              <td style="padding:0.6rem 0.5rem;text-align:right;font-family:var(--font-mono)">{n(r.f.count)}</td>
+              <td style="padding:0.6rem 0.5rem;text-align:right;font-family:var(--font-mono)">{pct(r.f.count)}</td>
+              <td style="padding:0.6rem 0.5rem;color:var(--color-text-muted)">{r.f.topTools.join(', ') || 'None named'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-12 flex flex-col">
+      {rows.map((r, i) => (
+        <section id={r.tag} style="padding-block:2rem;border-block-start:1px solid var(--color-border);scroll-margin-top:80px">
+          <p class="hq-kicker">{String(i + 1).padStart(2, '0')} · {n(r.f.count)} bots</p>
+          <h2 class="hq-h2 mt-2">{r.h1}</h2>
+          <p class="mt-3" style="max-inline-size:68ch;line-height:1.7">{r.blurb}{r.f.scheduled > 0 && ` ${n(r.f.scheduled)} of these run on a schedule.`}</p>
+          <ul class="mt-4" style="list-style:none;padding:0;display:grid;gap:0.6rem">
+            {r.set.slice(0, 3).map((d) => (
+              <li style="max-inline-size:70ch"><a class="hq-link" href={templateUrlOf(d)}><strong>{d.data.name}</strong></a> <span class="text-text-muted">by @{d.data.sharer.handle}: {d.data.tagline}</span></li>
+            ))}
+          </ul>
+          <a class="hq-btn hq-btn--sm mt-4" href={hubUrl(r.tag)}>All {n(r.f.count)} {r.topic} bots</a>
+        </section>
+      ))}
+    </div>
+
+    <Faq items={faq} heading="Grok bot use cases: quick answers" />
+  </article>
+  <div class="hq-wrap hq-section"><Newsletter source="use-cases" /></div>
+</BaseLayout>

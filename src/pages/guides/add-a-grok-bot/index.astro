@@ -1,0 +1,40 @@
+---
+import Guide from '../../../components/hq/Guide.astro';
+import { bots, stats } from '../../../lib/hq';
+const s = stats(await bots());
+const DOCS = 'https://docs.grok.com/grok-bot/bots';
+const steps = [
+  'Find a bot. Browse GrokBotHQ by use case or category, or search for the job you want done.',
+  'Read the listing and the X post it came from, so you know who made it and what it does.',
+  'Press “Add to Grok”. The share link opens a preview of the bot on x.ai.',
+  'Add it from the preview in the Grok Bot app. You get your own copy; the creator does not get access to your account.',
+  'Open your copy, check its instructions and routines, and change anything that does not fit you.',
+];
+const faq = [
+  { q: 'Do I get the creator’s memory or files when I add a bot?', a: 'No. xAI’s docs say a public link shares the bot’s identity, description, skills and routines, not its memory, logins, conversation history or files.' },
+  { q: 'Can the creator see what I do with my copy?', a: 'Adding a bot gives you a copy of its setup. Nothing in xAI’s docs says the creator gets access to your copy or your account.' },
+  { q: 'Why does a share link stop working?', a: 'xAI says deleting a bot turns its link off. If a link on GrokBotHQ no longer opens, the creator most likely deleted the bot; <a href="/submit/">tell us</a> and we will take the listing down.' },
+  { q: 'Is adding a bot the same as accepting terms?', a: 'Yes. xAI notes that adding a template accepts the third-party bot terms, and that templates are made by other users, not by Grok Bot.' },
+];
+---
+<Guide
+  path="/guides/add-a-grok-bot/"
+  title="How to add a Grok bot from a share link | GrokBotHQ"
+  description="Add a shared Grok bot in five steps: open the share link, preview it on x.ai, add your own copy in the Grok Bot app, then check its setup."
+  h1="How to add a Grok bot"
+  lede="Open the bot’s share link, look at the preview on x.ai, and add it in the Grok Bot app. You get your own copy of its setup; its memory, logins and files stay with the creator."
+  updated={s.latest}
+  faq={faq}
+  sources={[{ label: 'Grok Bot docs: Bots (docs.grok.com)', url: DOCS }]}
+  howTo={{ name: 'Add a shared Grok bot', steps }}
+>
+  <h2>Five steps</h2>
+  <ol>{steps.map((t) => <li>{t}</li>)}</ol>
+
+  <h2>What you get</h2>
+  <p>A shared link carries the bot’s identity, description, skills and routines. Your copy starts with those and nothing else: no memory, logins, conversation history or files from the person who made it.</p>
+
+  <h2>What to check first</h2>
+  <p>Templates are made by other users, and adding one accepts the third-party bot terms. Before you add a bot, read what it does on its GrokBotHQ page, open the original X post, and skip any bot that wants access it does not need.</p>
+  <p>Not sure which bot to start with? See the <a href="/use-cases/">most common use cases</a> or the <a href="/marketplace/">newest bots</a>.</p>
+</Guide>

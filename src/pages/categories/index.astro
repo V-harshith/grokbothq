@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import { HUBS, GROUP_LABEL, bots, botsWithTag, hubUrl, n } from '../../lib/hq';
+import { META, breadcrumbList, collectionPage, itemList } from '../../lib/seo';
+const all = await bots();
+const hubs = HUBS.map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).filter((h) => h.count >= 12);
+const groups = (['job', 'topic', 'who', 'how'] as const).map((g) => ({ g, items: hubs.filter((h) => h.group === g).sort((a, b) => b.count - a.count) }));
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Categories' }];
+const graph = [collectionPage('/categories/', META.categories.title, META.categories.description), breadcrumbList(crumbs), itemList(hubs.map((h) => ({ url: hubUrl(h.tag), name: h.h1 })))];
+---
+<BaseLayout title={META.categories.title} description={META.categories.description} graph={graph}>
+  <div class="hq-wrap" style="padding-block: 2.5rem 0">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4vw, 3.25rem)">Grok bot categories</h1>
+    <p class="hq-lede mt-4">{hubs.length} ways into {n(all.length)} bots. A bot can sit in several categories, so the counts add up to more than the total.</p>
+  </div>
+  {groups.map(({ g, items }) => (
+    <section class="hq-wrap hq-section" style="padding-block-end:0">
+      <h2 class="hq-h2 mb-4">{GROUP_LABEL[g]}</h2>
+      <div class="hq-index">{items.map((h) => <a href={hubUrl(h.tag)}><span>{h.topic.replace(/^./, (c) => c.toUpperCase())}</span><small>{n(h.count)}</small></a>)}</div>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+type: "template"
+name: "Covered"
+slug: "covered-wayovrmyhed"
+tagline: "Personal warranty and serial vault. Tracks purchases, expiry dates, optional serials and"
+description: "Personal warranty and serial vault. Tracks purchases, expiry dates, optional serials and storage spots, and quietly nudges before coverage runs out."
+sharer:
+  handle: "wayovrmyhed"
+  url: "https://x.com/wayovrmyhed"
+  platform: "x"
+source:
+  url: "https://x.com/wayovrmyhed/status/2114498785925857443"
+  excerpt: "Shared on X by @wayovrmyhed."
+share_url: "https://x.ai/bot/XJOdUyFEu-N237ZMZeFme"
+tags: ["business","productivity","on-demand"]
+primary_category: "business"
+includes: ["instructions"]
+integrations: []
+featured: false
+added_at: "2026-10-26T00:00:00.000Z"
+updated_at: "2026-10-26T00:00:00.000Z"
+status: "live"
+---
+## What it does
+
+Personal warranty and serial vault. Tracks purchases, expiry dates, optional serials and storage spots, and quietly nudges before coverage runs out. It runs when you ask it to, and it sits in the getting work done part of the directory.
+
+## Before you install
+
+@wayovrmyhed shared this bot publicly on X. Adding it copies the bot's setup into your own Grok account; it does not give you access to theirs, and it does not give them access to yours. Open the share link and read the instructions before you add it.

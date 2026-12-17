@@ -1,0 +1,34 @@
+---
+// The signup form posts to /api/subscribe, a small Worker route backed by a D1 table.
+// Until that route is live the script shows a plain message instead of failing silently.
+interface Props { source: string }
+const { source } = Astro.props;
+---
+<section class="hq-box hq-box--ink" data-pagefind-ignore>
+  <p class="hq-kicker">The GrokBotHQ letter</p>
+  <h2 class="hq-h2 mt-2">The best new Grok bots, once a week</h2>
+  <p class="mt-2" style="max-inline-size:56ch;opacity:.85">Five bots worth adding, picked from what people shared on X that week, with a line on what each one does. No spam, one click to leave.</p>
+  <form class="hq-sub" method="post" action="/api/subscribe" data-hq-subscribe>
+    <input type="hidden" name="source" value={source} />
+    <label class="sr-only" for={`email-${source}`}>Email address</label>
+    <input id={`email-${source}`} type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="hq-sub-msg" role="status" aria-live="polite"></p>
+</section>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-hq-subscribe]')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = form.parentElement?.querySelector('.hq-sub-msg');
+      const say = (t: string) => { if (msg) msg.textContent = t; };
+      say('Subscribing…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (res.ok) { say('You’re on the list.'); form.reset(); }
+        else if (res.status === 400) say('That email address doesn’t look right.');
+        else say('Signups open soon. Please try again in a few days.');
+      } catch { say('Signups open soon. Please try again in a few days.'); }
+    });
+  }
+</script>

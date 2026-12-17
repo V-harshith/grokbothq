@@ -1,0 +1,19 @@
+---
+import sponsors from '../../data/hq-sponsors.json';
+const live = (sponsors as Array<{ name: string; url: string; line: string; until: string }>).filter((s) => s.until >= new Date().toISOString().slice(0, 10));
+const s = live[0];
+---
+<aside class="hq-box" aria-label="Sponsor" data-pagefind-ignore>
+  {s ? (
+    <>
+      <p class="hq-kicker"><b>Sponsor</b></p>
+      <p class="mt-2"><a class="hq-link" href={s.url} rel="sponsored noopener" target="_blank"><strong>{s.name}</strong></a> {s.line}</p>
+    </>
+  ) : (
+    <>
+      <p class="hq-kicker"><b>Sponsor this slot</b></p>
+      <p class="mt-2 text-text-muted">Put your product in front of people who build and use Grok bots. One sponsor at a time, shown on every page, booked by the week.</p>
+      <a class="hq-btn hq-btn--sm mt-3" href="/sponsors/">See the rate</a>
+    </>
+  )}
+</aside>

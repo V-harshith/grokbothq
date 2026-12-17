@@ -1,0 +1,27 @@
+---
+// /search/: Pagefind's own UI over the bot pages and category pages. noindex,follow.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import { META } from '../../lib/seo';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Search' }];
+---
+<BaseLayout title={META.search.title} description={META.search.description} robots="noindex,follow">
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div class="hq-wrap" style="padding-block:2.5rem 4rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size:clamp(2rem,4vw,3rem)">Search Grok bots</h1>
+    <div id="hq-search" class="mt-6"></div>
+    <noscript><p class="mt-4">Search needs JavaScript. Browse <a class="hq-link" href="/categories/">categories</a> or the <a class="hq-link" href="/marketplace/">full list</a> instead.</p></noscript>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const ui = new PagefindUI({ element: '#hq-search', showSubResults: false, showImages: false, resetStyles: false, translations: { placeholder: 'Search by job, topic, tool or creator' } });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+  <style is:global>
+    #hq-search { --pagefind-ui-scale: .9; --pagefind-ui-primary: var(--color-accent); --pagefind-ui-text: var(--color-text); --pagefind-ui-background: var(--color-surface); --pagefind-ui-border: var(--color-border); --pagefind-ui-tag: var(--color-bg); --pagefind-ui-border-radius: 0; --pagefind-ui-font: var(--font-sans); }
+  </style>
+</BaseLayout>

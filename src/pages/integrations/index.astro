@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import { INTEGRATIONS, bots, botsWithIntegration, integrationUrl, n } from '../../lib/hq';
+import { META, breadcrumbList, collectionPage } from '../../lib/seo';
+const all = await bots();
+const tools = INTEGRATIONS.map((t) => ({ name: t.canonical_name, count: botsWithIntegration(all, t.canonical_name).length })).filter((t) => t.count >= 3).sort((a, b) => b.count - a.count);
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Works with' }];
+---
+<BaseLayout title={META.integrations.title} description={META.integrations.description} graph={[collectionPage('/integrations/', META.integrations.title, META.integrations.description), breadcrumbList(crumbs)]}>
+  <div class="hq-wrap" style="padding-block: 2.5rem 0">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4vw, 3.25rem)">Grok bots by the tools they work with</h1>
+    <p class="hq-lede mt-4">Most Grok bots work inside Grok on their own. These are the ones that name an outside tool they read from or write to.</p>
+  </div>
+  <section class="hq-wrap hq-section">
+    <div class="hq-index">{tools.map((t) => <a href={integrationUrl(t.name)}><span>{t.name}</span><small>{n(t.count)}</small></a>)}</div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+interface Props { page: number; total: number; href: (p: number) => string }
+const { page, total, href } = Astro.props;
+const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, total])].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+---
+{total > 1 && (
+  <nav class="hq-pager" aria-label="Pages">
+    {page > 1 && <a href={href(page - 1)} rel="prev">← Newer</a>}
+    {nums.map((p, i) => (
+      <>
+        {i > 0 && p - nums[i - 1] > 1 && <span aria-hidden="true">…</span>}
+        {p === page ? <span aria-current="page">{p}</span> : <a href={href(p)}>{p}</a>}
+      </>
+    ))}
+    {page < total && <a href={href(page + 1)} rel="next">Older →</a>}
+  </nav>
+)}

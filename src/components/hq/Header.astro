@@ -1,0 +1,25 @@
+---
+interface Props { currentPath: string }
+const { currentPath } = Astro.props;
+const links = [
+  { href: '/marketplace/', label: 'All bots' },
+  { href: '/use-cases/', label: 'Use cases' },
+  { href: '/categories/', label: 'Categories' },
+  { href: '/integrations/', label: 'Works with' },
+  { href: '/guides/grok-bots/', label: 'Guide' },
+  { href: '/agent/', label: 'For agents' },
+];
+const isOn = (href: string) => currentPath === href || (href !== '/' && currentPath.startsWith(href));
+---
+<header class="hq-top" data-pagefind-ignore>
+  <div class="hq-wrap hq-top__row">
+    <a class="hq-mark" href="/" aria-label="GrokBotHQ home">GrokBot<span>HQ</span><i aria-hidden="true"></i></a>
+    <nav class="hq-nav" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={isOn(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="hq-top__actions">
+      <a class="hq-btn hq-btn--sm" href="/search/">Search</a>
+      <a class="hq-btn hq-btn--sm hq-btn--solid" href="/submit/">Submit a bot</a>
+    </div>
+  </div>
+</header>

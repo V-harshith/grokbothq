@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import { META, SITE, breadcrumbList, webPage } from '../../lib/seo';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'For agents' }];
+const prompt = `Once a week, fetch ${SITE}/api/v1/feed.json.
+Keep the newest_added_at value from last time and only look at items added after it.
+From those, pick up to five bots that match what I care about (use each item's categories and summary).
+For each one, give me its name, one line on what it does, its url and its share_url.
+Never add a bot to my account yourself; I will decide.`;
+const endpoints = [
+  ['/llms.txt', 'Short map of the site for AI assistants'],
+  ['/llms-full.txt', 'Every bot on one line, grouped by category'],
+  ['/api/v1/feed.json', 'Every bot, newest first, decision fields only'],
+  ['/api/v1/templates.json', 'Every bot, full record'],
+  ['/api/v1/templates/<slug>.json', 'One bot'],
+  ['/api/v1/latest.json', 'The 50 newest bots'],
+  ['/api/v1/integrations.json', 'Tools the bots work with, with counts'],
+  ['/rss.xml', 'RSS of the 50 newest bots'],
+];
+---
+<BaseLayout title={META.agent.title} description={META.agent.description} graph={[webPage('/agent/', META.agent.title, META.agent.description), breadcrumbList(crumbs)]}>
+  <div class="hq-wrap" style="padding-block:2.5rem 4rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size:clamp(2rem,4vw,3rem)">GrokBotHQ for agents</h1>
+    <p class="mt-4" style="max-inline-size:62ch"><strong>Everything on this site is also plain JSON and text.</strong> No key, no sign-up; the files are rebuilt whenever the directory changes.</p>
+    <table class="mt-8" style="border-collapse:collapse;inline-size:100%;max-inline-size:760px">
+      <tbody>
+        {endpoints.map(([path, what]) => (
+          <tr style="border-block-end:1px solid var(--color-border)">
+            <td style="padding:.6rem .8rem .6rem 0;font-family:var(--font-mono);font-size:.9rem;white-space:nowrap">{path.includes('<') ? path : <a class="hq-link" href={path}>{path}</a>}</td>
+            <td style="padding:.6rem 0">{what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h2 class="hq-h2 mt-12">A prompt for your own Grok bot</h2>
+    <p class="mt-2" style="max-inline-size:62ch">Paste this into a bot with a weekly routine and it brings you new bots that fit what you do.</p>
+    <pre class="mt-4" style="white-space:pre-wrap;font-family:var(--font-mono);font-size:.9rem;background:var(--color-surface);border:1px solid var(--color-border);padding:1rem;max-inline-size:760px">{prompt}</pre>
+  </div>
+</BaseLayout>

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.csv
+.DS_Store
+npm-debug.log*
+
+# QA sweep output (regenerated on every run)
+scripts/qa/last-run.jsonl
+
+# internal scratch — never publish
+.scratch/
+
+# GrokBotHQ: local-only copies of parked upstream files and old builds
+_parked-*/
+_dist-old-*/
+.wrangler/

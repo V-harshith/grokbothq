@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ledger from '../../components/hq/Ledger.astro';
+import Pager from '../../components/hq/Pager.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import Newsletter from '../../components/hq/Newsletter.astro';
+import { HUBS, bots, botsWithTag, pages, stats, n, templateUrlOf } from '../../lib/hq';
+import { META, breadcrumbList, collectionPage, itemList } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const all = await bots();
+  const chunks = pages(all);
+  return chunks.map((docs, i) => ({ params: { page: i === 0 ? undefined : `page/${i + 1}` }, props: { docs, page: i + 1, total: chunks.length } }));
+}
+const { docs, page, total } = Astro.props;
+const all = await bots();
+const s = stats(all);
+const href = (p: number) => (p === 1 ? '/marketplace/' : `/marketplace/page/${p}/`);
+const title = page === 1 ? META.marketplace.title : `All Grok bots, page ${page} of ${total} | GrokBotHQ`;
+const description = page === 1 ? META.marketplace.description : `Grok bots ${n((page - 1) * 48 + 1)} to ${n((page - 1) * 48 + docs.length)} of ${n(all.length)}, newest first. Each links to its X post and Add to Grok link.`;
+const hubs = HUBS.map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).filter((h) => h.count >= 12 && h.group !== 'who').sort((a, b) => b.count - a.count);
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'All bots', href: page > 1 ? '/marketplace/' : undefined }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])];
+const graph = [collectionPage(href(page), title, description), breadcrumbList(crumbs), itemList(docs.map((d) => ({ url: templateUrlOf(d), name: d.data.name })))];
+---
+<BaseLayout title={title} description={description} graph={graph} prev={page > 1 ? href(page - 1) : undefined} next={page < total ? href(page + 1) : undefined}>
+  <div class="hq-wrap" style="padding-block: 2.5rem 1rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4vw, 3.25rem)">{page === 1 ? 'Every Grok bot in the directory' : `All Grok bots, page ${page}`}</h1>
+    <p class="hq-lede mt-4">{n(s.bots)} bots from {n(s.creators)} creators, newest first. Every one links to the X post it was shared in. To narrow it down, pick a category or <a class="hq-link" href="/search/">search</a>.</p>
+    <ul class="hq-chips mt-6">
+      {hubs.slice(0, 18).map((h) => <li><a class="hq-chip" href={`/categories/${h.tag}/`}>{h.topic}<small>{n(h.count)}</small></a></li>)}
+    </ul>
+  </div>
+  <div class="hq-wrap" style="padding-block-start: 1.5rem">
+    <p class="hq-kicker mb-3">Showing {n((page - 1) * 48 + 1)}–{n((page - 1) * 48 + docs.length)} of {n(all.length)}</p>
+    <Ledger docs={docs} />
+    <Pager page={page} total={total} href={href} />
+    <div class="mt-14"><Newsletter source="marketplace" /></div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import type { TemplateDoc } from '../../lib/templates';
+import { templateUrlOf } from '../../lib/templates';
+import { HUBS } from '../../lib/hq';
+interface Props { doc: TemplateDoc; showAdd?: boolean }
+const { doc, showAdd = true } = Astro.props;
+const d = doc.data;
+const hubTags = d.tags.filter((t) => HUBS.some((h) => h.tag === t && h.group !== 'who')).slice(0, 2);
+const label = (t: string) => HUBS.find((h) => h.tag === t)?.topic ?? t;
+---
+<li class="hq-row">
+  <h3 class="hq-row__name"><a href={templateUrlOf(doc)}>{d.name}</a></h3>
+  <p class="hq-row__tag">{d.tagline}</p>
+  <p class="hq-row__meta">
+    <span>by @{d.sharer.handle}</span>
+    {hubTags.map((t) => <span>{label(t)}</span>)}
+    {(d.integrations ?? []).slice(0, 2).map((t) => <span>{t}</span>)}
+  </p>
+  {showAdd && d.share_url && (
+    <div class="hq-row__side">
+      <a class="hq-btn hq-btn--sm" href={d.share_url} rel="nofollow noopener" target="_blank">Add to Grok ↗</a>
+    </div>
+  )}
+</li>

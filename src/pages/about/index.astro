@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import { META, breadcrumbList, webPage } from '../../lib/seo';
+import { bots, stats, n, fmtDate } from '../../lib/hq';
+const s = stats(await bots());
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'About' }];
+---
+<BaseLayout title={META.about.title} description={META.about.description} graph={[webPage('/about/', META.about.title, META.about.description), breadcrumbList(crumbs)]}>
+  <article class="hq-wrap" style="padding-block:2.5rem 4rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size:clamp(2rem,4vw,3rem)">About GrokBotHQ</h1>
+    <div class="hq-prose mt-6">
+      <p><strong>GrokBotHQ is an independent directory of Grok bots that people shared publicly on X.</strong> It lists {n(s.bots)} bots from {n(s.creators)} creators, last updated {fmtDate(s.latest)}. It is not made by, endorsed by or affiliated with xAI or X.</p>
+      <h2>Where the bots come from</h2>
+      <p>Every bot here was posted on X with its share link. Each listing keeps two links: the X post it was shared in, and the share link you use to add it. If a bot has no public post behind it, it is not listed.</p>
+      <h2>What the numbers mean</h2>
+      <p>Counts on this site, like how many bots are in a category, are counted from the listings each time the site is built. There are no made-up install counts, ratings or “popular” lists.</p>
+      <h2>What we don’t check</h2>
+      <p>A listing shows what its creator said the bot does. We don’t run every bot, and bots are made by other people, not by xAI or by us. Read a bot’s instructions before you add it. See <a href="/guides/add-a-grok-bot/">how to add a Grok bot</a>.</p>
+      <h2>Taking a bot down</h2>
+      <p>If you made a bot and want it off the site, or a link has stopped working, <a href="/submit/">tell us through the submit form</a> and it comes down at the next update.</p>
+      <h2>Built on</h2>
+      <p>The site is built on the open-source GrokBotDev codebase (MIT licence).</p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,142 @@
+@theme static {
+  --color-bg: #F3EFE6;
+  --color-surface: #FBF8F2;
+  --color-surface-raised: #FFFFFF;
+  --color-text: #17150F;
+  --color-text-muted: #5C5649;
+  --color-border: #DCD3C2;
+  --color-border-interactive: #857C69;
+  --color-border-strong: #857C69;
+  /* A1's Ash Amber. NON-TEXT uses only — the live dot, the mark's accent dot, the
+     active-filter tint, chip borders. TEXT NEVER SITS ON THIS TOKEN; interactive fills that
+     carry a label use --color-accent-strong below. check-contrast.mjs enforces both halves. */
+  --color-accent: #C8401F;
+  --color-accent-text: #A3321A;
+  --color-accent-ink: #A3321A;
+  /* F4 — operator direction, Stage 5B, supersedes A10/decision #18's ink.
+     The operator wants WHITE text on the primary buttons. White on #8C7A5C is 4.16:1 and
+     fails the 4.5 floor, and the floor is not negotiable — no exemption came back. So the
+     text stays white and the FILL darkens, hue-true and minimally: same HSL hue (37.5deg)
+     and same saturation (20.7%), lightness 45.5% -> 43.4%. That is a 2.1-point move, the
+     LIGHTEST value on that hue/saturation line that clears 4.5.
+       white on #867458 = 4.513:1 PASS   (was: white on #8C7A5C = 4.156:1 FAIL)
+     Headroom is deliberately thin because "lightest passing" was the instruction; if the
+     operator wants margin, #847357 is the next step down at 4.594:1 and is the only other
+     value worth considering. Operator retains the one-token overrule either way. */
+  --color-accent-strong: #A3321A;
+  --color-accent-contrast: #FFFFFF;
+  --color-youtube: #c4302b;   /* YouTube brand red — same in both themes (source-badge only) */
+  --color-accent-tint: #F8E6DE;
+  --color-success: #2F6B3A;
+  /* warn/danger keep their §4.1.2 values: Addendum A1's table does not define them, and
+     collapsing them onto accent/muted breaks §4.1.2's status map (live→accent,
+     needs-update→warn, deprecated→danger) and A1's own accent law. See BUILD-NOTES. */
+  --color-warn: #A16207;
+  --color-danger: #DC2626;
+  --color-focus: #C8401F;
+
+  --color-partner-sage-tint: #E8F0E6;
+  --color-partner-sand-tint: #F3EBDC;
+  --color-partner-lilac-tint: #EBE8F5;
+  --color-partner-sky-tint: #E5EDF4;
+  --color-partner-blush-tint: #F5E9E7;
+
+  --color-cat-bg: #ECE6DA;
+  --color-cat-text: #4A4436;
+  --color-cat-border: #D6CDBB;
+  --color-cat-solid: #17150F;
+  --color-cat-on-solid: #F3EFE6;
+
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-xs--font-weight: 400;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-sm--font-weight: 400;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --text-base--font-weight: 400;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-lg--font-weight: 500;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.875rem;
+  --text-xl--font-weight: 600;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-2xl--font-weight: 600;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.375rem;
+  --text-3xl--font-weight: 700;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-4xl--font-weight: 700;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.25rem;
+  --text-5xl--font-weight: 700;
+
+  --container-site: 1180px;
+  --radius-sm: 2px;
+  --radius-none: 0;
+  --shadow-none: none;
+  /* A surface that floats over content (the header's More menu). */
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+:root {
+  color-scheme: light;
+  --cat-bg: var(--color-cat-bg);
+  --cat-text: var(--color-cat-text);
+  --cat-border: var(--color-cat-border);
+  --cat-solid: var(--color-cat-solid);
+  --cat-on-solid: var(--color-cat-on-solid);
+  --container-max: 1200px;
+  --measure: 68ch;
+  --section-gap-desktop: 64px;
+  --section-gap-mobile: 48px;
+  --page-gutter: 16px;
+  --page-gutter-desktop: 24px;
+  --border-width: 1px;
+  --tracking-display: -0.02em;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #12110E;
+  --color-surface: #1A1814;
+  --color-surface-raised: #211E19;
+  --color-text: #EEE8DB;
+  --color-text-muted: #A69E8D;
+  --color-border: #2F2B24;
+  --color-border-interactive: #8A8273;
+  --color-border-strong: #8A8273;
+  --color-accent: #EB6A44;
+  --color-accent-text: #F08561;
+  --color-accent-ink: #F08561;
+  /* F4: dark mode is NOT degraded. White on #C6AE85 measures 2.14:1 and would be a bad
+     regression, so dark keeps ink on the light amber at 9.18:1 — which means accent-strong
+     is simply accent here, and the shipped dark button is byte-identical to before. */
+  --color-accent-strong: #EB6A44;
+  --color-accent-contrast: #12110E;
+  --color-accent-tint: #2A1A14;
+  --color-success: #7FB98A;
+  --color-warn: #EAB308;
+  --color-danger: #EF4444;
+  --color-focus: #EB6A44;
+
+  --color-partner-sage-tint: #101512;
+  --color-partner-sand-tint: #151310;
+  --color-partner-lilac-tint: #121118;
+  --color-partner-sky-tint: #0F1317;
+  --color-partner-blush-tint: #161110;
+
+  --color-cat-bg: #211E19;
+  --color-cat-text: #C7BFAE;
+  --color-cat-border: #38332B;
+  --color-cat-solid: #EEE8DB;
+  --color-cat-on-solid: #12110E;
+}

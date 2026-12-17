@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static site on Workers static assets. Page and asset requests are served from dist/ for
+  // free and never run Worker code. Only POST /api/subscribe and /api/submit run worker/index.ts.
+  "name": "grokbothq",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "grokbothq.xyz", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/subscribe", "/api/submit"]
+  }
+  // To switch the forms on, create a free D1 database and add:
+  // "d1_databases": [{ "binding": "DB", "database_name": "grokbothq", "database_id": "<id>" }]
+}

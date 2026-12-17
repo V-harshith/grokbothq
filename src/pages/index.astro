@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ledger from '../components/hq/Ledger.astro';
+import Faq from '../components/hq/Faq.astro';
+import Newsletter from '../components/hq/Newsletter.astro';
+import SponsorSlot from '../components/hq/SponsorSlot.astro';
+import { HUBS, GROUP_LABEL, bots, botsWithTag, botsWithIntegration, INTEGRATIONS, integrationUrl, stats, fmtDate, n, templateUrlOf } from '../lib/hq';
+import { META, collectionPage, itemList } from '../lib/seo';
+
+const all = await bots();
+const s = stats(all);
+const newest = all.slice(0, 15);
+const hubs = HUBS.map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).filter((h) => h.count >= 12);
+const tools = INTEGRATIONS.map((t) => ({ name: t.canonical_name, count: botsWithIntegration(all, t.canonical_name).length }))
+  .filter((t) => t.count >= 5).sort((a, b) => b.count - a.count);
+const jobs = hubs.filter((h) => h.group === 'job').sort((a, b) => b.count - a.count);
+const topics = hubs.filter((h) => h.group === 'topic').sort((a, b) => b.count - a.count);
+
+const faq = [
+  { q: 'What is a Grok bot?', a: `A Grok bot is an assistant you set up in xAI's Grok Bot app with a name, a job and its own routines, such as a morning brief or a weekly report. Owners can share a bot as a template link, and anyone with the app can add a copy to their own account. GrokBotHQ lists ${n(s.bots)} of those shared bots.` },
+  { q: 'Where do the bots on GrokBotHQ come from?', a: `Every bot here was shared publicly on X by the person who built it. Each page links to that X post and to the bot's own Add to Grok link, so you can check the source before you add anything. ${n(s.creators)} different people have shared the bots listed today.` },
+  { q: 'How do I add a Grok bot from this site?', a: 'Open a bot, read what it does, then press Add to Grok. The link opens the bot\'s preview on x.ai, and from there you add it in the Grok Bot app. You get your own copy: the creator never sees your conversations, memory or logins. See <a href="/guides/add-a-grok-bot/">how to add a Grok bot</a>.' },
+  { q: 'What are the most common Grok bot use cases?', a: `Counted across this directory, the biggest groups are ${jobs.slice(0, 3).map((h) => `${h.topic} (${n(h.count)} bots)`).join(', ')}. By topic, ${topics.slice(0, 3).map((h) => `${h.topic} (${n(h.count)})`).join(', ')} lead. The full breakdown is on <a href="/use-cases/">Grok bot use cases</a>.` },
+  { q: 'Is GrokBotHQ made by xAI?', a: 'No. GrokBotHQ is an independent directory. Bots are made by their creators, not by xAI or by GrokBotHQ, so read each one before you add it.' },
+  { q: 'Can I use the directory from code or an AI agent?', a: 'Yes. There is a free static JSON API, an RSS feed and an llms.txt file. See <a href="/agent/">GrokBotHQ for agents</a>.' },
+];
+
+const graph = [
+  collectionPage('/', META.home.title, META.home.description),
+  itemList(newest.map((d) => ({ url: templateUrlOf(d), name: d.data.name }))),
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) },
+];
+---
+<BaseLayout title={META.home.title} description={META.home.description} graph={graph}>
+  <section class="hq-wrap" style="padding-block: clamp(2.5rem, 7vw, 6rem) 2.5rem">
+    <p class="hq-kicker"><b>The Grok bot marketplace</b> · updated {fmtDate(s.latest)}</p>
+    <h1 class="hq-h1 mt-4" style="max-inline-size: 15ch">{n(s.bots)} Grok bots, <em>each traced to the post it came from.</em></h1>
+    <p class="hq-lede mt-5">People build bots in xAI's Grok Bot app and share them on X. We collect the ones with a public post and a working share link, sort them by what they do, and link you straight to both.</p>
+    <form class="hq-search mt-7" action="/search/" method="get" role="search">
+      <label class="sr-only" for="q">Search Grok bots</label>
+      <input id="q" name="q" type="search" placeholder="Try “inbox”, “morning brief”, “crypto”…" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <p class="hq-facts mt-5">
+      <span><strong>{n(s.bots)}</strong> bots</span>
+      <span><strong>{n(s.creators)}</strong> creators on X</span>
+      <span><strong>{n(s.scheduled)}</strong> run on a schedule</span>
+      <span><strong>{hubs.length}</strong> categories</span>
+    </p>
+  </section>
+
+  <hr class="hq-rule" />
+
+  <section class="hq-wrap hq-section">
+    <div class="hq-section__head">
+      <div><p class="hq-kicker">Start with the job</p><h2 class="hq-h2 mt-1">What do you want a bot to do?</h2></div>
+      <a class="hq-link text-sm" href="/categories/">All {hubs.length} categories →</a>
+    </div>
+    <div class="hq-index">
+      {jobs.concat(topics.slice(0, 13)).map((h) => <a href={`/categories/${h.tag}/`}><span>{h.topic.replace(/^./, (c) => c.toUpperCase())}</span><small>{n(h.count)}</small></a>)}
+    </div>
+  </section>
+
+  <section class="hq-wrap" style="padding-block-end: 1rem">
+    <div class="hq-detail">
+      <div>
+        <div class="hq-section__head">
+          <div><p class="hq-kicker">Just added</p><h2 class="hq-h2 mt-1">New Grok bots</h2></div>
+          <a class="hq-link text-sm" href="/marketplace/">All {n(s.bots)} bots →</a>
+        </div>
+        <Ledger docs={newest} />
+        <a class="hq-btn mt-6" href="/marketplace/page/2/">See older bots</a>
+      </div>
+      <div class="flex flex-col gap-6" style="align-self:start">
+        <SponsorSlot />
+        <div>
+          <p class="hq-kicker mb-3">Works with</p>
+          <ul class="hq-chips">
+            {tools.map((t) => <li><a class="hq-chip" href={integrationUrl(t.name)}>{t.name}<small>{t.count}</small></a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="hq-kicker mb-3">By how it runs</p>
+          <ul class="hq-chips">
+            {hubs.filter((h) => h.group === 'how' || h.group === 'who').map((h) => <li><a class="hq-chip" href={`/categories/${h.tag}/`}>{h.topic}<small>{h.count}</small></a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hq-wrap hq-section">
+    <Newsletter source="home" />
+  </div>
+
+  <div class="hq-wrap">
+    <Faq items={faq} heading="About Grok bots and this directory" />
+  </div>
+</BaseLayout>

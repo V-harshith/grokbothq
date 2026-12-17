@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import LeadForm from '../../components/hq/LeadForm.astro';
+import { META, breadcrumbList, webPage } from '../../lib/seo';
+import { bots, stats, n } from '../../lib/hq';
+const s = stats(await bots());
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Sponsor' }];
+---
+<BaseLayout title={META.sponsors.title} description={META.sponsors.description} graph={[webPage('/sponsors/', META.sponsors.title, META.sponsors.description), breadcrumbList(crumbs)]}>
+  <div class="hq-wrap" style="padding-block:2.5rem 4rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size:clamp(2rem,4vw,3rem)">Sponsor GrokBotHQ</h1>
+    <div class="hq-prose mt-6">
+      <p><strong>One sponsor at a time, booked by the week.</strong> Your product sits in a marked slot on the home page and on all {n(s.bots)} bot pages, and gets a line in that week’s letter.</p>
+      <h2>What you get</h2>
+      <ul>
+        <li>A clearly labelled “Sponsor” slot: your name, one line and a link.</li>
+        <li>Shown on the home page, every bot page and every category page for seven days.</li>
+        <li>One mention in the weekly letter that week.</li>
+      </ul>
+      <h2>What we don’t do</h2>
+      <ul>
+        <li>No paid placement inside the bot lists or search results.</li>
+        <li>No fake reviews or “featured” badges for sale.</li>
+      </ul>
+    </div>
+    <h2 class="hq-h2 mt-10">Ask about a week</h2>
+    <p class="mt-2" style="max-inline-size:60ch">Tell us what you make and when you’d like to run. You get the rate and open weeks back by email.</p>
+    <div class="mt-6"><LeadForm kind="sponsor" /></div>
+  </div>
+</BaseLayout>

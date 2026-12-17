@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | GrokBotHQ" description="This page doesn't exist." robots="noindex,follow">
+  <div class="hq-wrap" style="padding-block:5rem">
+    <p class="hq-kicker">404</p>
+    <h1 class="hq-h1 mt-3" style="font-size:clamp(2rem,4vw,3rem)">That page isn’t here.</h1>
+    <p class="mt-4" style="max-inline-size:56ch">The bot may have been taken down by the person who shared it, or the link was mistyped. Try a search, or start from the newest bots.</p>
+    <form class="hq-search mt-6" action="/search/" method="get" role="search">
+      <label class="sr-only" for="q404">Search Grok bots</label>
+      <input id="q404" name="q" type="search" placeholder="Search Grok bots" />
+      <button type="submit">Search</button>
+    </form>
+    <p class="mt-6"><a class="hq-link" href="/marketplace/">Newest bots</a> · <a class="hq-link" href="/use-cases/">Use cases</a> · <a class="hq-link" href="/">Home</a></p>
+  </div>
+</BaseLayout>

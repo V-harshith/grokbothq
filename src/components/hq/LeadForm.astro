@@ -1,0 +1,47 @@
+---
+// One small form for bot submissions and sponsor enquiries. Posts to /api/submit, a Worker route
+// backed by a D1 table. Until that route is live, the script says so plainly.
+interface Props { kind: 'bot' | 'sponsor' }
+const { kind } = Astro.props;
+---
+<form class="hq-form" method="post" action="/api/submit" data-hq-lead>
+  <input type="hidden" name="kind" value={kind} />
+  {kind === 'bot' ? (
+    <>
+      <label>Share link <span class="text-text-muted">(starts with https://x.ai/bot/)</span>
+        <input name="share_url" type="url" required pattern="https://x\.ai/bot/[A-Za-z0-9_\-]{21}" placeholder="https://x.ai/bot/…" /></label>
+      <label>The X post you shared it in
+        <input name="post_url" type="url" required pattern="https://(x|twitter)\.com/[A-Za-z0-9_]{1,15}/status/[0-9]+.*" placeholder="https://x.com/you/status/…" /></label>
+      <label>Anything we should know <span class="text-text-muted">(optional)</span>
+        <textarea name="note" rows="3" maxlength="500"></textarea></label>
+    </>
+  ) : (
+    <>
+      <label>Product name and link
+        <input name="product" type="text" required maxlength="200" /></label>
+      <label>Email to reply to
+        <input name="email" type="email" required autocomplete="email" /></label>
+      <label>Weeks you want <span class="text-text-muted">(optional)</span>
+        <input name="weeks" type="text" maxlength="120" placeholder="e.g. the week of Jan 12" /></label>
+    </>
+  )}
+  <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+  <button class="hq-btn" type="submit">{kind === 'bot' ? 'Submit bot' : 'Send enquiry'}</button>
+  <p class="hq-sub-msg" role="status" aria-live="polite"></p>
+</form>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-hq-lead]')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = form.querySelector('.hq-sub-msg');
+      const say = (t: string) => { if (msg) msg.textContent = t; };
+      say('Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (res.ok) { say('Got it. A person reads every one of these.'); form.reset(); }
+        else if (res.status === 400) say('Something in the form doesn’t look right. Check the links and try again.');
+        else say('This form opens soon. Please try again in a few days.');
+      } catch { say('This form opens soon. Please try again in a few days.'); }
+    });
+  }
+</script>

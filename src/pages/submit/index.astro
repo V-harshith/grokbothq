@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import LeadForm from '../../components/hq/LeadForm.astro';
+import { META, breadcrumbList, webPage } from '../../lib/seo';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Submit a bot' }];
+---
+<BaseLayout title={META.submit.title} description={META.submit.description} graph={[webPage('/submit/', META.submit.title, META.submit.description), breadcrumbList(crumbs)]}>
+  <div class="hq-wrap" style="padding-block:2.5rem 4rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size:clamp(2rem,4vw,3rem)">Submit a Grok bot</h1>
+    <p class="mt-4" style="max-inline-size:60ch">Paste your bot’s share link and the X post you shared it in. A person checks it, files it under the right categories and links back to your post. Not sure how to get a share link? See <a class="hq-link" href="/guides/share-a-grok-bot/">how to share a Grok bot</a>.</p>
+    <div class="mt-8"><LeadForm kind="bot" /></div>
+    <section class="mt-12" style="max-inline-size:60ch">
+      <h2 class="hq-h2">Want a bot taken down?</h2>
+      <p class="mt-2">Use the same form: paste its share link and write “remove” in the note. It comes off at the next update.</p>
+    </section>
+  </div>
+</BaseLayout>

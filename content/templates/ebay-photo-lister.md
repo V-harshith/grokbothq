@@ -1,0 +1,30 @@
+---
+type: "template"
+name: "eBay Photo Lister"
+slug: "ebay-photo-lister"
+tagline: "Send photos of what you're selling and get back a ready-to-paste eBay listing: item ID"
+description: "Send photos of what you're selling and get back a ready-to-paste eBay listing: item ID, comp-based pricing, title, category, specifics, and description."
+sharer:
+  handle: "djjimmyhoffa"
+  url: "https://x.com/djjimmyhoffa"
+  platform: "x"
+source:
+  url: "https://x.com/djjimmyhoffa/status/2115222064974176594"
+  excerpt: "Shared on X by @djjimmyhoffa."
+share_url: "https://x.ai/bot/b27EIYjEqg30IeFmJR31k"
+tags: ["personal","automation","shopping","on-demand"]
+primary_category: "personal"
+includes: ["instructions"]
+integrations: []
+featured: false
+added_at: "2026-10-28T00:00:00.000Z"
+updated_at: "2026-10-28T00:00:00.000Z"
+status: "live"
+---
+## What it does
+
+Send photos of what you're selling and get back a ready-to-paste eBay listing: item ID, comp-based pricing, title, category, specifics, and description. It runs when you ask it to, and it sits in the personal assistants part of the directory.
+
+## Before you install
+
+@djjimmyhoffa shared this bot publicly on X. Adding it copies the bot's setup into your own Grok account; it does not give you access to theirs, and it does not give them access to yours. Open the share link and read the instructions before you add it.

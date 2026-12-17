@@ -1,0 +1,47 @@
+---
+import Guide from '../../../components/hq/Guide.astro';
+import { bots, stats, setFacts, botsWithTag, HUBS, hubUrl, n, fmtDate } from '../../../lib/hq';
+
+const all = await bots();
+const s = stats(all);
+const top = HUBS.filter((h) => h.group === 'job' || h.group === 'topic')
+  .map((h) => ({ h, c: botsWithTag(all, h.tag).length }))
+  .sort((a, b) => b.c - a.c).slice(0, 6);
+const DOCS = 'https://docs.grok.com/grok-bot/bots';
+const faq = [
+  { q: 'What is a Grok bot?', a: 'xAI’s documentation describes a bot as “a durable AI teammate with a name, a job, its own conversation, and working context.” You set it up once for one job and come back to it, instead of starting a new chat each time.' },
+  { q: 'Are Grok bots free to add?', a: 'Adding a shared bot does not cost anything on GrokBotHQ, and the directory never charges for a listing you add. What you can run in Grok depends on your own Grok account.' },
+  { q: 'Is a shared Grok bot safe to add?', a: 'A shared bot is a copy of someone else’s setup. xAI notes that templates are created by other users, not by Grok Bot, and that adding one accepts the third-party bot terms. Read what a bot does before you add it, and do not give it logins it does not need.' },
+  { q: 'Where can I find Grok bots?', a: `People share them as links on X. GrokBotHQ collects ${n(all.length)} of those links, each with the post it came from, sorted by <a href="/use-cases/">use case</a> and <a href="/categories/">category</a>.` },
+  { q: 'Can a Grok bot run on its own?', a: `Yes. A bot can have routines, like a daily brief. ${n(s.scheduled)} of the bots listed here are built around a schedule.` },
+];
+---
+<Guide
+  path="/guides/grok-bots/"
+  title="Grok bots explained: what they are and how to use them | GrokBotHQ"
+  description="What a Grok bot is, what it keeps, what sharing one gives away, and the most common things people use them for, from xAI’s docs and 4,000+ real bots."
+  h1="Grok bots, explained"
+  lede={`A Grok bot is a saved AI helper in Grok with its own name, job, conversation and working context. People share them as links on X; GrokBotHQ lists ${n(all.length)} of them from ${n(s.creators)} creators.`}
+  updated={s.latest}
+  faq={faq}
+  sources={[{ label: 'Grok Bot docs: Bots (docs.grok.com)', url: DOCS }]}
+>
+  <h2>What a Grok bot is</h2>
+  <p>xAI’s documentation calls a bot “a durable AI teammate with a name, a job, its own conversation, and working context.” In plain terms: instead of opening a fresh chat and explaining the task again, you set a bot up once for one job and keep coming back to it.</p>
+  <p>A bot can have skills (instructions for how to do its job) and routines (things it does on a schedule, such as a morning brief).</p>
+
+  <h2>What people use them for</h2>
+  <p>Counted from the {n(all.length)} bots on GrokBotHQ as of {fmtDate(s.latest)}, the biggest groups are:</p>
+  <ul>
+    {top.map(({ h, c }) => <li><a href={hubUrl(h.tag)}>{h.h1}</a>: {n(c)} bots</li>)}
+  </ul>
+  <p>The full breakdown, with examples for each, is on the <a href="/use-cases/">Grok bot use cases</a> page.</p>
+
+  <h2>What sharing a bot gives away, and what it keeps</h2>
+  <p>When someone publishes a bot as a public link, xAI says the link shows the bot’s identity, description, skills and routines. It does <strong>not</strong> share the bot’s memory, logins, conversation history or files. If the owner deletes the bot, the link stops working.</p>
+  <p>That is why every listing on GrokBotHQ links to the X post it was shared in: you can see who made it and what they said about it before you add it.</p>
+
+  <h2>Before you add one</h2>
+  <p>Templates are made by other users, not by xAI, and adding one accepts the third-party bot terms. Read a bot’s instructions first, and be careful with any bot that asks you to connect accounts it does not obviously need.</p>
+  <p>Step by step: <a href="/guides/add-a-grok-bot/">how to add a Grok bot</a> and <a href="/guides/share-a-grok-bot/">how to share your own</a>.</p>
+</Guide>

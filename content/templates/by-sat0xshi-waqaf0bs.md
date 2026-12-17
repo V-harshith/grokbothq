@@ -1,0 +1,30 @@
+---
+type: "template"
+name: "登記とりよせ by sat0xshi"
+slug: "by-sat0xshi-waqaf0bs"
+tagline: "かんたん登記で履歴事項全部証明書を申請〜支払い〜郵送待ちまで、日本語で案内する。日本の会社・個人向け。"
+description: "かんたん登記で履歴事項全部証明書を申請〜支払い〜郵送待ちまで、日本語で案内する。日本の会社・個人向け。. かんたん登記で履歴事項全部証明書を申請〜支払い〜郵送待ちまで、日本語で案内する。日本の会社・個人向け。"
+sharer:
+  handle: "sat0xshi"
+  url: "https://x.com/sat0xshi"
+  platform: "x"
+source:
+  url: "https://x.com/sat0xshi/status/2096207930043629670"
+  excerpt: "Shared on X by @sat0xshi."
+share_url: "https://x.ai/bot/WAQAF0bSQTRrrTb1q-J9Y"
+tags: ["personal","automation","on-demand"]
+primary_category: "personal"
+includes: ["instructions"]
+integrations: []
+featured: false
+added_at: "2026-09-06T00:00:00.000Z"
+updated_at: "2026-09-06T00:00:00.000Z"
+status: "live"
+---
+## What it does
+
+かんたん登記で履歴事項全部証明書を申請〜支払い〜郵送待ちまで、日本語で案内する。日本の会社・個人向け。. かんたん登記で履歴事項全部証明書を申請〜支払い〜郵送待ちまで、日本語で案内する。日本の会社・個人向け。. It runs when you ask it to, and it sits in the personal assistants part of the directory. Read its instructions on the share page first, so you know exactly what it will do in your account.
+
+## Before you install
+
+@sat0xshi shared this bot publicly on X. Adding it copies the bot's setup into your own Grok account; it does not give you access to theirs, and it does not give them access to yours. Open the share link and read the instructions before you add it.

@@ -1,0 +1,54 @@
+---
+// Shell for the long-form guides: breadcrumb, headline, answer-first lede, body, sources, FAQ.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from './Crumbs.astro';
+import Faq from './Faq.astro';
+import Newsletter from './Newsletter.astro';
+import { SITE, breadcrumbList } from '../../lib/seo';
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  h1: string;
+  lede: string;
+  updated: string;
+  faq: Array<{ q: string; a: string }>;
+  sources: Array<{ label: string; url: string }>;
+  howTo?: { name: string; steps: string[] };
+}
+const { path, title, description, h1, lede, updated, faq, sources, howTo } = Astro.props;
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/grok-bots/' }, { label: h1 }];
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Article', '@id': `${SITE}${path}#article`, headline: h1, description,
+    url: `${SITE}${path}`, dateModified: updated, inLanguage: 'en',
+    publisher: { '@id': `${SITE}/#org` }, isPartOf: { '@id': `${SITE}/#website` },
+    citation: sources.map((s) => s.url),
+  },
+  breadcrumbList(crumbs),
+  { '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: strip(x.a) } })) },
+];
+if (howTo) graph.push({ '@type': 'HowTo', name: howTo.name, step: howTo.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) });
+---
+<BaseLayout title={title} description={description} graph={graph}>
+  <article class="hq-wrap" style="padding-block: 2.5rem 0">
+    <Crumbs items={crumbs} />
+    <p class="hq-kicker mt-5">Guide · updated {new Date(updated).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</p>
+    <h1 class="hq-h1 mt-3" style="font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-inline-size: 20ch">{h1}</h1>
+    <p class="mt-6" style="max-inline-size:68ch;font-size:1.12rem;line-height:1.7"><strong set:html={lede} /></p>
+    <div class="hq-prose mt-8">
+      <slot />
+    </div>
+    <section class="mt-10" style="max-inline-size:68ch">
+      <p class="hq-kicker">Sources</p>
+      <ul class="mt-2" style="padding-inline-start:1.1rem;line-height:1.8">
+        {sources.map((s) => <li><a class="hq-link" href={s.url} rel="noopener">{s.label}</a></li>)}
+      </ul>
+      <p class="mt-3 text-text-muted" style="font-size:.92rem">GrokBotHQ is an independent directory. It is not made by, or affiliated with, xAI or X.</p>
+    </section>
+    <Faq items={faq} />
+  </article>
+  <div class="hq-wrap hq-section"><Newsletter source={`guide${path.replace(/\//g, '-')}`} /></div>
+</BaseLayout>

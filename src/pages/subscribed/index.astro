@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { META } from '../../lib/seo';
+---
+<BaseLayout title={META.subscribed.title} description={META.subscribed.description} robots="noindex,follow">
+  <div class="hq-wrap" style="padding-block:5rem">
+    <h1 class="hq-h1" style="font-size:clamp(2rem,4vw,3rem)">You’re on the list.</h1>
+    <p class="mt-4" style="max-inline-size:56ch">The letter goes out once a week with the best new Grok bots. One click in any email takes you off it.</p>
+    <a class="hq-btn mt-6" href="/marketplace/">See the newest bots</a>
+  </div>
+</BaseLayout>

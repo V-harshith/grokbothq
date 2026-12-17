@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import Ledger from '../../components/hq/Ledger.astro';
+import Newsletter from '../../components/hq/Newsletter.astro';
+import SponsorSlot from '../../components/hq/SponsorSlot.astro';
+import { bots, related, mainTag, hubOf, integrationUrl, fmtDate, templateUrlOf, toolHasPage } from '../../lib/hq';
+import { SITE, breadcrumbList, templateDescription, templateTitle } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const all = await bots();
+  return all.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const all = await bots();
+const rel = related(entry, all);
+const main = hubOf(mainTag(entry));
+const url = templateUrlOf(entry);
+const hubTags = d.tags.map(hubOf).filter((h): h is NonNullable<typeof h> => Boolean(h));
+const scheduled = d.tags.includes('scheduled');
+const crumbs = [
+  { label: 'Home', href: '/' },
+  ...(main ? [{ label: main.topic.replace(/^./, (c) => c.toUpperCase()), href: `/categories/${main.tag}/` }] : [{ label: 'All bots', href: '/marketplace/' }]),
+  { label: d.name },
+];
+const description = templateDescription(d.description);
+const graph = [
+  breadcrumbList(crumbs),
+  {
+    '@type': 'CreativeWork',
+    '@id': `${SITE}${url}#bot`,
+    name: d.name,
+    headline: `${d.name}: ${d.tagline}`,
+    description: d.description,
+    url: `${SITE}${url}`,
+    dateCreated: d.added_at,
+    genre: 'Grok bot template',
+    keywords: hubTags.map((h) => h.topic).join(', '),
+    author: { '@type': 'Person', name: `@${d.sharer.handle}`, url: d.sharer.url },
+    ...(d.source ? { isBasedOn: d.source.url } : {}),
+    ...(d.share_url ? { sameAs: d.share_url } : {}),
+  },
+];
+---
+<BaseLayout title={templateTitle(d.name, d.sharer.handle)} description={description} graph={graph}>
+  <article class="hq-wrap" style="padding-block: 2.5rem 0" data-pagefind-body>
+    <Crumbs items={crumbs} />
+    <div class="hq-detail mt-6">
+      <div>
+        <p class="hq-kicker"><b>Grok bot</b>{main ? ` · ${main.topic}` : ''}</p>
+        <h1 class="hq-h1 mt-3" style="font-size: clamp(2.1rem, 4.5vw, 3.5rem)" data-pagefind-meta="title">{d.name}</h1>
+        <p class="hq-lede mt-4">{d.tagline}</p>
+        <div class="mt-6 flex flex-wrap gap-3" data-pagefind-ignore>
+          {d.share_url && <a class="hq-btn hq-btn--solid" href={d.share_url} rel="nofollow noopener" target="_blank">Add to Grok ↗</a>}
+          {d.source && <a class="hq-btn" href={d.source.url} rel="nofollow noopener" target="_blank">See the post on X ↗</a>}
+        </div>
+        <p class="mt-3 text-sm text-text-muted" data-pagefind-ignore>Add to Grok opens the bot's preview on x.ai. You add it in xAI's Grok Bot app and get your own copy.</p>
+
+        <div class="hq-prose mt-10"><Content /></div>
+
+        <section class="mt-10 hq-box" data-pagefind-ignore>
+          <h2 class="hq-h3">What adding it does</h2>
+          <ul class="hq-prose mt-3" style="font-size:0.98rem">
+            <li>You get a copy of the bot's shared setup: its name, description, skills and routines.</li>
+            <li>The creator's memory, logins, files and conversations are not shared, and they never see yours.</li>
+            <li>Bots are made by other users, not by xAI or GrokBotHQ. Read what it does and what it connects to before you turn on any routine.</li>
+          </ul>
+          <p class="mt-3 text-sm"><a class="hq-link" href="/guides/add-a-grok-bot/">How adding a Grok bot works</a></p>
+        </section>
+      </div>
+
+      <aside class="flex flex-col gap-6" data-pagefind-ignore>
+        <div class="hq-aside">
+          <dl>
+            <dt>Creator</dt><dd><a href={d.sharer.url} rel="nofollow noopener" target="_blank">@{d.sharer.handle}</a></dd>
+            {d.source && (<><dt>Source</dt><dd><a href={d.source.url} rel="nofollow noopener" target="_blank">Post on X ↗</a></dd></>)}
+            <dt>Listed</dt><dd>{fmtDate(String(d.added_at))}</dd>
+            <dt>Runs</dt><dd>{scheduled ? 'On a schedule' : 'When you ask it'}</dd>
+            {(d.integrations ?? []).length > 0 && (<><dt>Works with</dt><dd>{d.integrations.map((t, i) => (<>{i > 0 && ', '}{toolHasPage(all, t) ? <a href={integrationUrl(t)}>{t}</a> : t}</>))}</dd></>)}
+          </dl>
+        </div>
+        {hubTags.length > 0 && (
+          <div>
+            <p class="hq-kicker mb-3">Filed under</p>
+            <ul class="hq-chips">{hubTags.map((h) => <li><a class="hq-chip" href={`/categories/${h.tag}/`}>{h.topic}</a></li>)}</ul>
+          </div>
+        )}
+        <SponsorSlot />
+      </aside>
+    </div>
+  </article>
+
+  {rel.length > 0 && (
+    <section class="hq-wrap hq-section" data-pagefind-ignore>
+      <div class="hq-section__head">
+        <h2 class="hq-h2">More {main ? main.topic : 'Grok'} bots</h2>
+        {main && <a class="hq-link text-sm" href={`/categories/${main.tag}/`}>See all →</a>}
+      </div>
+      <Ledger docs={rel} />
+    </section>
+  )}
+  <div class="hq-wrap" style="padding-block-end:1rem"><Newsletter source="bot" /></div>
+</BaseLayout>

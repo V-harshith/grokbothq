@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import { META } from '../../lib/seo';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Privacy' }];
+---
+<BaseLayout title={META.privacy.title} description={META.privacy.description}>
+  <article class="hq-wrap" style="padding-block:2.5rem 4rem">
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size:clamp(2rem,4vw,3rem)">Privacy</h1>
+    <div class="hq-prose mt-6">
+      <p><strong>GrokBotHQ has no accounts, no ad trackers and sells no data.</strong></p>
+      <h2>Visits</h2>
+      <p>We may count visits with a privacy-friendly analytics tool that does not set advertising cookies. It records things like which page was opened and which site sent the visitor, not who you are.</p>
+      <h2>Email letter</h2>
+      <p>If you subscribe, we keep your email address to send the weekly letter, and nothing else. Every letter has a link to leave, and leaving deletes the address from the list.</p>
+      <h2>Submissions</h2>
+      <p>If you submit a bot, we keep the links and any name or handle you give us so we can review it and credit you on the listing.</p>
+      <h2>Links out</h2>
+      <p>Listings link to X and to x.ai. Those sites have their own privacy policies; what happens when you add a bot is covered by xAI’s terms.</p>
+    </div>
+  </article>
+</BaseLayout>

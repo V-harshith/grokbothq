@@ -1,0 +1,52 @@
+---
+import { HUBS } from '../../lib/hq';
+const year = new Date().getUTCFullYear();
+const top = HUBS.filter((h) => h.group === 'job' || ['email', 'news', 'crypto', 'social-media', 'engineering'].includes(h.tag));
+---
+<footer class="hq-foot" data-pagefind-ignore>
+  <div class="hq-wrap">
+    <div class="hq-foot__grid">
+      <div>
+        <a class="hq-mark" href="/">GrokBot<span>HQ</span><i aria-hidden="true"></i></a>
+        <p class="mt-3 text-sm text-text-muted" style="max-inline-size:28ch">A directory of Grok bots people shared publicly on X, each linked to the post it came from.</p>
+      </div>
+      <div>
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="/marketplace/">All bots</a></li>
+          <li><a href="/use-cases/">Grok bot use cases</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/integrations/">Works with</a></li>
+          <li><a href="/search/">Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Popular topics</h2>
+        <ul>{top.slice(0, 8).map((h) => <li><a href={`/categories/${h.tag}/`}>{h.h1.replace(/^Grok bots? (for |that )?/i, '').replace(/^./, (c) => c.toUpperCase())}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/guides/grok-bots/">What Grok bots are</a></li>
+          <li><a href="/guides/add-a-grok-bot/">How to add a Grok bot</a></li>
+          <li><a href="/guides/share-a-grok-bot/">How to share yours</a></li>
+          <li><a href="/agent/">API and llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>GrokBotHQ</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/submit/">Submit a bot</a></li>
+          <li><a href="/sponsors/">Sponsor</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="hq-foot__base">
+      <span>© {year} GrokBotHQ. Not affiliated with xAI or X.</span>
+      <span>Site structure adapted from <a href="https://github.com/ZeroPointRepo/GrokBotDev" rel="noopener">GrokBotDev</a> (MIT).</span>
+    </div>
+  </div>
+</footer>

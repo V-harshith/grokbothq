@@ -1,0 +1,43 @@
+---
+import Guide from '../../../components/hq/Guide.astro';
+import { bots, stats } from '../../../lib/hq';
+const s = stats(await bots());
+const DOCS = 'https://docs.grok.com/grok-bot/bots';
+const steps = [
+  'Open the bot you want to share and choose Share.',
+  'Choose “Create a copy”, so what you publish is a template and not your working bot.',
+  'Publish the template to get a public link.',
+  'Post the link on X with a line on what the bot does.',
+  'Submit the link to GrokBotHQ so people searching for that job can find it.',
+];
+const faq = [
+  { q: 'What does a public bot link show?', a: 'According to xAI’s docs, a public link exposes the bot’s identity, description, skills and routines.' },
+  { q: 'Will people see my memory or logins?', a: 'No. xAI’s docs say memory, logins, conversation history and files are not shared.' },
+  { q: 'How do I unshare a bot?', a: 'Deleting the bot turns its link off. If it is listed on GrokBotHQ, <a href="/submit/">tell us</a> and we will remove the listing too.' },
+  { q: 'How do I get my bot listed on GrokBotHQ?', a: 'Post the share link on X, then <a href="/submit/">submit it</a>. Every listing links back to the post it came from, so make the post explain what the bot does.' },
+];
+---
+<Guide
+  path="/guides/share-a-grok-bot/"
+  title="How to share a Grok bot (and what other people can see) | GrokBotHQ"
+  description="Share a Grok bot as a public link: Share, Create a copy, publish the template. What the link shows, what stays private, and how to get it listed."
+  h1="How to share a Grok bot"
+  lede="Choose Share on your bot, create a copy, and publish it as a template to get a link. The link shows the bot’s name, description, skills and routines; your memory, logins, conversations and files stay private."
+  updated={s.latest}
+  faq={faq}
+  sources={[{ label: 'Grok Bot docs: Bots (docs.grok.com)', url: DOCS }]}
+  howTo={{ name: 'Share a Grok bot as a public link', steps }}
+>
+  <h2>Five steps</h2>
+  <ol>{steps.map((t) => <li>{t}</li>)}</ol>
+
+  <h2>What other people can see</h2>
+  <p>xAI says a public link exposes the bot’s identity, description, skills and routines. Write the description and skills as if a stranger will read them, because they will.</p>
+  <p>Memory, logins, conversation history and files are not shared.</p>
+
+  <h2>Taking it down</h2>
+  <p>Deleting the bot turns its link off.</p>
+
+  <h2>Getting found</h2>
+  <p>A link in one post is seen for a day. A listing is found for months by people searching for the job your bot does. <a href="/submit/">Submit your bot</a> and it goes under the right <a href="/categories/">categories</a> with a link back to your post.</p>
+</Guide>

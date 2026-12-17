@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "transcriptapi",
+    "name": "TranscriptAPI",
+    "url": "https://transcriptapi.com",
+    "tagline": "Give your agents access to YouTube transcripts.",
+    "tint": "sky",
+    "icon": "transcriptapi.png"
+  },
+  {
+    "slug": "generatespecs",
+    "name": "GenerateSpecs",
+    "url": "https://generatespecs.com",
+    "tagline": "Turn a rough idea into a build-ready spec in minutes.",
+    "tint": "sand",
+    "icon": "generatespecs.png"
+  },
+  {
+    "slug": "crhq",
+    "name": "CRHQ",
+    "url": "https://crhq.ai",
+    "tagline": "Most advanced agent harness for builders.",
+    "tint": "lilac",
+    "icon": "crhq.svg"
+  },
+  {
+    "slug": "zillapi",
+    "name": "ZillAPI",
+    "url": "https://zillapi.com",
+    "tagline": "Fast, scalable data APIs for builders.",
+    "tint": "sage",
+    "icon": "zillapi.png"
+  },
+  {
+    "slug": "gateway-fast",
+    "name": "gateway.fast",
+    "url": "https://gateway.fast",
+    "tagline": "The fastest agentic AI models, one gateway.",
+    "tint": "lilac",
+    "icon": null
+  },
+  {
+    "slug": "searchtools",
+    "name": "search.tools",
+    "url": "https://search.tools",
+    "tagline": "Free & open-source SEO tools, agent skills and MCP servers.",
+    "tint": "sand",
+    "icon": "searchtools.svg"
+  },
+  {
+    "slug": "stayingapi",
+    "name": "StayingAPI",
+    "url": "https://stayingapi.com",
+    "tagline": "Agent access to booking sites — availability and price compare.",
+    "tint": "blush",
+    "icon": "stayingapi.svg",
+    "active": false
+  },
+  {
+    "slug": "recapio",
+    "name": "Recapio",
+    "url": "https://recapio.com",
+    "tagline": "Meeting recaps and action items, automatically.",
+    "tint": "sky",
+    "icon": "recapio.png",
+    "active": false
+  },
+  {
+    "slug": "youtubetotranscript",
+    "name": "YouTube to Transcript",
+    "url": "https://youtubetotranscript.com",
+    "tagline": "Any YouTube video to clean, usable text — instantly.",
+    "tint": "sand",
+    "icon": "youtubetotranscript.png",
+    "active": false
+  }
+]

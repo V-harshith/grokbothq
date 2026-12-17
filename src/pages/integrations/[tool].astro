@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ledger from '../../components/hq/Ledger.astro';
+import Crumbs from '../../components/hq/Crumbs.astro';
+import Newsletter from '../../components/hq/Newsletter.astro';
+import { INTEGRATIONS, bots, botsWithIntegration, integrationSlugOf, integrationUrl, setFacts, hubOf, mainTag, n, templateUrlOf } from '../../lib/hq';
+import { breadcrumbList, collectionPage, itemList, clampDescription } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const all = await bots();
+  return INTEGRATIONS.map((t) => ({ tool: t, set: botsWithIntegration(all, t.canonical_name) }))
+    .filter((x) => x.set.length >= 3)
+    .map(({ tool, set }) => ({ params: { tool: integrationSlugOf(tool.canonical_name) }, props: { tool, set } }));
+}
+const { tool, set } = Astro.props;
+const name = tool.canonical_name;
+const f = setFacts(set);
+const url = integrationUrl(name);
+const thin = set.length < 8;
+const title = `Grok bots for ${name}: ${n(set.length)} that work with ${name} | GrokBotHQ`;
+const description = clampDescription(`${n(set.length)} Grok bots shared on X that work with ${name}, from ${n(f.creators)} creators. See what each one does with ${name} before you add it.`);
+const kinds = new Map<string, number>();
+for (const d of set) { const h = hubOf(mainTag(d)); if (h) kinds.set(h.topic, (kinds.get(h.topic) ?? 0) + 1); }
+const topKinds = [...kinds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Works with', href: '/integrations/' }, { label: name }];
+const graph = [collectionPage(url, title, description), breadcrumbList(crumbs), itemList(set.slice(0, 100).map((d) => ({ url: templateUrlOf(d), name: d.data.name })))];
+---
+<BaseLayout title={title} description={description} graph={graph} robots={thin ? 'noindex,follow' : undefined}>
+  <div class="hq-wrap" style="padding-block: 2.5rem 1rem" data-pagefind-body>
+    <Crumbs items={crumbs} />
+    <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4.2vw, 3.4rem)">Grok bots that work with {name}</h1>
+    <p class="mt-5" style="max-inline-size:68ch;line-height:1.7">
+      <strong>{n(set.length)} Grok bots</strong> in the directory name {name} as a tool they use, shared by {n(f.creators)} people on X.
+      {topKinds.length > 0 && <> Most are for {topKinds.join(', ')}.</>}
+      {' '}A bot that works with {name} usually needs you to connect your own {name} account inside the Grok Bot app, so check what it reads and writes before you turn it on.
+    </p>
+  </div>
+  <div class="hq-wrap" style="padding-block-start: 1.5rem">
+    <Ledger docs={set} />
+    <div class="mt-14"><Newsletter source={`tool-${integrationSlugOf(name)}`} /></div>
+  </div>
+</BaseLayout>

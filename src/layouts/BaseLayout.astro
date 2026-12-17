@@ -1,0 +1,85 @@
+---
+// The one page shell: canonical, robots, Open Graph, JSON-LD @graph and feed discovery.
+import '../styles/global.css';
+import Header from '../components/hq/Header.astro';
+import Footer from '../components/hq/Footer.astro';
+import { SITE, baseGraph, OG_VERSION } from '../lib/seo';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import plexUrl from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  robots?: string;
+  ogImage?: string;
+  graph?: Record<string, unknown>[];
+  laneFeed?: string;
+  /** Previous / next page links for paginated lists. */
+  prev?: string;
+  next?: string;
+}
+
+const {
+  title = 'GrokBotHQ',
+  description = 'A directory of Grok bots people shared publicly on X.',
+  robots,
+  ogImage = `${SITE}/og/default.png`,
+  graph = [],
+  prev,
+  next,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const canonical = `${SITE}${currentPath}`;
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...baseGraph(), ...graph] });
+const og = `${ogImage.startsWith('http') ? ogImage : SITE + ogImage}?v=${OG_VERSION}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline src="/theme-init.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonical} />
+    {prev && <link rel="prev" href={`${SITE}${prev}`} />}
+    {next && <link rel="next" href={`${SITE}${next}`} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GrokBotHQ" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="GrokBotHQ: new Grok bots" href={`${SITE}/rss.xml`} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={`${SITE}/llms.txt`} />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexUrl} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+    <script>
+      import '../scripts/analytics';
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header currentPath={currentPath} />
+    <main id="main" class="min-h-dvh">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
