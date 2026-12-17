@@ -6,6 +6,7 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "preview_urls": true,
+  "previews": {},
   "routes": [{ "pattern": "grokbothq.xyz", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
