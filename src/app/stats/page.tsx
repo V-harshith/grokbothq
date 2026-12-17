@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Breadcrumbs, SectionHeader } from "@/components/ui";
 import { JsonLd } from "@/components/json-ld";
 import { siteStats } from "@/lib/site-stats";
 import { pageMetadata, breadcrumbsJsonLd, absUrl } from "@/lib/seo";
 import { SITE } from "@/data/site";
 
-export const revalidate = 300; // pages refresh within 5 minutes of content changes
 
 export const metadata: Metadata = pageMetadata({
   title: "Grok Bot Statistics - How Many Grok Bots Exist?",

@@ -1,11 +1,26 @@
-import { bots, botMap } from "@/data/bots";
+import { bots, botMap, indexableBots } from "@/data/bots";
 import { guides, guideMap } from "@/data/guides";
 import { categories, categoryMap } from "@/data/categories";
 import { SITE, DISCLAIMER } from "@/data/site";
 import type { Bot, Guide } from "@/data/types";
 
-// markdown variants refresh on the same cadence as the pages they mirror
-export const revalidate = 300;
+// Written once at build time as plain files (/md/bots/<slug>.md ...). The static host serves them
+// with the right content type from the extension; public/_headers adds X-Robots-Tag: noindex.
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+/**
+ * Which markdown mirrors exist. Only listings that clear the index gate get one: the mirrors are for
+ * agents reading pages worth reading, and every file counts against the static host's file limit.
+ */
+export function generateStaticParams(): { path: string[] }[] {
+  return [
+    { path: ["guides.md"] },
+    { path: ["use-cases.md"] },
+    ...guides.map((g) => ({ path: ["guides", `${g.slug}.md`] })),
+    ...indexableBots.map((b) => ({ path: ["bots", `${b.slug}.md`] })),
+  ];
+}
 
 const base = SITE.url.replace(/\/$/, "");
 
@@ -113,7 +128,7 @@ function guidesIndexMd(): string {
   lines.push("# Grok Bot Guides");
   lines.push("");
   lines.push(
-    "How to create, write instructions for, chain, and monetize Grok bots. Every guide also has a plain-text (markdown) version: append .md to its URL."
+    "How to create, write instructions for, chain, and monetize Grok bots. Every guide also has a plain-text (markdown) version under /md/guides/."
   );
   lines.push("");
   for (const g of guides) {
@@ -156,7 +171,8 @@ function useCasesMd(): string {
   return lines.join("\n");
 }
 
-function render(path: string[]): string | null {
+function render(raw: string[]): string | null {
+  const path = raw.map((part, i) => (i === raw.length - 1 ? part.replace(/\.md$/, "") : part));
   const [a, b] = path;
   if (a === "bots" && b) {
     const bot = botMap.get(b);

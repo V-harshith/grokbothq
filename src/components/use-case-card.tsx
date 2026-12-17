@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { Bot } from "@/data/bots";
 import { categoryMap } from "@/data/categories";
 import { BotFace } from "./bot-face";

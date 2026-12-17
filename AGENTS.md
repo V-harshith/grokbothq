@@ -15,7 +15,8 @@ content, the news, the submissions, the mail, the metrics, the removals. The own
 direction once; you keep the site alive. This file is your entire job description. When unsure,
 re-read it rather than improvising.
 
-- Repo: `V-harshith/grokbothq` (every push to `main` auto-deploys via Vercel)
+- Repo: `V-harshith/grokbothq`. The site is a static export (`next build` writes `out/`) served by
+  Cloudflare as static assets with no Worker code, so it costs nothing to serve. See `DEPLOY.md`.
 - Site: `https://grokbothq.xyz`
 - Contact: `hello@grokbothq.xyz` · Submissions: `submit@grokbothq.xyz` · X: `@harshithOG`
 
@@ -32,7 +33,7 @@ re-read it rather than improvising.
 5. **Work through pull requests.** One daily ops PR (and separate PRs for anything urgent).
    CI must be green before merge. The only exception is a harmful bot that must be delisted
    immediately — commit that straight to `main`, then report.
-6. **Never commit secrets.** Keys live in repo/Vercel settings only.
+6. **Never commit secrets.** Keys live in repo/Cloudflare settings only.
 7. **Escalate to the owner**: legal or trademark issues, paid sponsor deals (featured slots are
    revenue — the owner approves each one), anything you cannot verify, and anything that feels
    like a decision rather than a task.
@@ -99,11 +100,10 @@ re-read it rather than improvising.
 ### 7. Ship
 - Branch `ops/daily-YYYY-MM-DD` → commit → `npm run build` → push → PR
   `ops: daily pass YYYY-MM-DD` → CI green → merge (squash). Deploy is automatic.
-- After any merge that changed content, ping the revalidation gate once so pages
-  refresh instantly (belt and suspenders alongside the auto-deploy):
-  `curl "https://grokbothq.xyz/api/revalidate?secret=$REVALIDATE_TOKEN"`
-- Run `node scripts/route-sweep.mjs http://localhost:3000` after `npm start` — every sitemap URL
-  must be 200.
+- Pages change only when the site is rebuilt and redeployed (there is no revalidation endpoint
+  any more; it was removed with the server).
+- Run `node scripts/route-sweep.mjs http://localhost:8787` against `npx wrangler dev` after a
+  build — every sitemap URL must be 200.
 - Post-merge: comment the day's summary in the PR (what was added, removed, fixed, written).
 
 ## Data sources
@@ -154,8 +154,9 @@ reason — resubmission is always welcome.
 
 - **Daily ops cron** (`daily-ops.yml`, 04:00 UTC): featured expiry, Umami metrics pull,
   IndexNow ping, build health check.
-- **Revalidation gate**: `GET /api/revalidate?secret=$REVALIDATE_TOKEN` regenerates all pages
-  instantly after content changes - use it after every merge.
+- **No server.** Every page is a pre-built file. Never add `revalidate`, `searchParams`,
+  `force-dynamic`, API routes or middleware: each one needs a Worker on every request, and that
+  is what produced the Cloudflare bill in November 2026.
 - **CI** (`ci.yml`): every PR must build.
 
 ## Escalation and honesty

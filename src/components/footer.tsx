@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { EmailLink } from "./email-link";
 import { stats } from "@/data/bots";
 

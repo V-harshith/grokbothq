@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { HeroMascot } from "@/components/hero-mascot";
@@ -14,7 +14,6 @@ import { absUrl, pageMetadata } from "@/lib/seo";
 const HOME_DESCRIPTION =
   "GrokBot HQ is the grok bot directory: a hand-reviewed directory of the best Grok bots on xAI's platform - browse by category, learn bot combos, and master bot instructions with free guides.";
 
-export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
   title: "Grok Bot Directory: Every Hand-Reviewed Grok Bot",

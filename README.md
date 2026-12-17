@@ -22,7 +22,7 @@ The site is fully static and data-driven: **all content lives in `content/*.json
 
 ## Tech stack
 
-Next.js 16 (App Router, static rendering) · React 19 · Tailwind CSS 4 · TypeScript · Vercel Analytics
+Next.js 16 (App Router, static export) · React 19 · Tailwind CSS 4 · TypeScript · served as Cloudflare static assets
 
 ## Local development
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 
 export function Breadcrumbs({ items }: { items: { name: string; path?: string }[] }) {
   return (

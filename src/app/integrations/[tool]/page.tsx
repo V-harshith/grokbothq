@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { BotCard } from "@/components/bot-card";
 import { Breadcrumbs, SectionHeader } from "@/components/ui";
@@ -9,7 +9,6 @@ import { botMap } from "@/data/bots";
 import type { Bot } from "@/data/bots";
 import { pageMetadata, botListJsonLd, breadcrumbsJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
-export const revalidate = 300; // pages refresh within 5 minutes of content changes
 
 type Props = { params: Promise<{ tool: string }> };
 

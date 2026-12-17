@@ -1,16 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Assets-only Worker: there is no "main" script, so no Worker code runs on any request.
+  // Every page is a pre-built file in out/ (next build with output: "export"). Requests for static
+  // assets are free and do not count against the Workers request or CPU limits.
   "name": "grokbothq",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2026-01-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "observability": { "enabled": true },
+  "compatibility_date": "2026-12-01",
   "routes": [
-    { "pattern": "grokbothq.xyz", "custom_domain": true },
-    { "pattern": "www.grokbothq.xyz", "custom_domain": true }
+    { "pattern": "grokbothq.xyz", "custom_domain": true }
   ],
   "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "directory": "./out",
+    // /bots/foo is served from out/bots/foo.html
+    "html_handling": "auto-trailing-slash",
+    // unknown paths get out/404.html with a real 404 status
+    "not_found_handling": "404-page"
   }
 }

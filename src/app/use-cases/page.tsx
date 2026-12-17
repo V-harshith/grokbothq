@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Breadcrumbs, SectionHeader } from "@/components/ui";
 import { JsonLd } from "@/components/json-ld";
 import { UseCaseCard } from "@/components/use-case-card";
@@ -7,7 +7,6 @@ import { bots } from "@/data/bots";
 import { categories } from "@/data/categories";
 import { pageMetadata, breadcrumbsJsonLd, collectionPageJsonLd, botListJsonLd } from "@/lib/seo";
 
-export const revalidate = 300; // pages refresh within 5 minutes of content changes
 
 export const metadata: Metadata = pageMetadata({
   title: "Grok Bot Use Cases - Real Examples from X",

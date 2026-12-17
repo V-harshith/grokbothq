@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { Combo } from "@/data/combos";
 import { comboBots } from "@/data/combos";
 import { BotFace } from "./bot-face";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { GuideCard } from "@/components/guide-card";
 import { RotatingAdSlot } from "@/components/rotating-ad-slot";
@@ -9,7 +9,6 @@ import { guides, guideMap } from "@/data/guides";
 import { SITE } from "@/data/site";
 import { pageMetadata, breadcrumbsJsonLd, articleJsonLd } from "@/lib/seo";
 
-export const revalidate = 300; // pages refresh within 5 minutes of content changes
 
 type Props = { params: Promise<{ slug: string }> };
 

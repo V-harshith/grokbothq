@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { TrackedLink } from "./tracked-link";
 import { sponsorHref, sponsorId } from "@/lib/ads";
 import adsJson from "../../content/ads.json";

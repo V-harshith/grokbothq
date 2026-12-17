@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { BotPreview } from "@/data/bots";
 import { botOpens } from "@/data/bots";
 import { OpenButton } from "./open-button";

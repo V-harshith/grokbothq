@@ -6,9 +6,9 @@ import { guides } from "@/data/guides";
 import { comparePages } from "@/data/compare";
 import { allIntegrations } from "@/lib/integrations";
 import { roundups } from "@/data/roundups";
-import { totalPagesFor } from "@/lib/pagination";
+import { pageHref, totalPagesFor } from "@/lib/pagination";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 /**
  * /sitemap.xml as an explicit route handler.
@@ -74,8 +74,8 @@ export function GET() {
 
   // The paginated directory series. Each page is self-canonical and linked from the last, so the
   // series is listed here rather than left to be discovered through 42 hops of pagination.
-  const botPagerRoutes: Entry[] = Array.from({ length: totalPagesFor(indexableBots.length) - 1 }, (_, i) => i + 2).map((page) => ({
-    url: `${base}/bots?page=${page}`,
+  const botPagerRoutes: Entry[] = Array.from({ length: totalPagesFor(bots.length) - 1 }, (_, i) => i + 2).map((page) => ({
+    url: `${base}${pageHref("/bots", page)}`,
     lastmod: now,
     changefreq: "daily",
     priority: 0.6,

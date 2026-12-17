@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { pageHref } from "@/lib/pagination";
 
 export { PAGE_SIZE, pageNumber, pageHref, totalPagesFor } from "@/lib/pagination";
