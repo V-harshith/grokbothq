@@ -12,7 +12,7 @@ const steps = [
 ];
 const faq = [
   { q: 'What does a public bot link show?', a: 'According to xAI’s docs, a public link exposes the bot’s identity, description, skills and routines.' },
-  { q: 'Will people see my memory or logins?', a: 'No. xAI’s docs say memory, logins, conversation history and files are not shared.' },
+  { q: 'Will people see my logins or chats?', a: 'No. xAI’s docs say people who add your template never get your computer, logins or conversation history.' },
   { q: 'How do I unshare a bot?', a: 'Deleting the bot turns its link off. If it is listed on GrokBotHQ, <a href="/submit/">tell us</a> and we will remove the listing too.' },
   { q: 'How do I get my bot listed on GrokBotHQ?', a: 'Post the share link on X, then <a href="/submit/">submit it</a>. Every listing links back to the post it came from, so make the post explain what the bot does.' },
 ];
@@ -22,7 +22,7 @@ const faq = [
   title="How to share a Grok bot (and what other people can see) | GrokBotHQ"
   description="Share a Grok bot as a public link: Share, Create a copy, publish the template. What the link shows, what stays private, and how to get it listed."
   h1="How to share a Grok bot"
-  lede="Choose Share on your bot, create a copy, and publish it as a template to get a link. The link shows the bot’s name, description, skills and routines; your memory, logins, conversations and files stay private."
+  lede="Choose Share on your bot, create a copy, and publish it as a template to get a link. The link shows the bot’s name, description, skills and routines; xAI says your computer, logins and conversation history are never shared."
   updated={s.latest}
   faq={faq}
   sources={[{ label: 'Grok Bot docs: Bots (docs.grok.com)', url: DOCS }]}
@@ -33,7 +33,7 @@ const faq = [
 
   <h2>What other people can see</h2>
   <p>xAI says a public link exposes the bot’s identity, description, skills and routines. Write the description and skills as if a stranger will read them, because they will.</p>
-  <p>Memory, logins, conversation history and files are not shared.</p>
+  <p>Your computer, logins and conversation history are not shared.</p>
 
   <h2>Taking it down</h2>
   <p>Deleting the bot turns its link off.</p>

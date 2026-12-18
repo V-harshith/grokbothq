@@ -11,7 +11,7 @@ const steps = [
   'Open your copy, check its instructions and routines, and change anything that does not fit you.',
 ];
 const faq = [
-  { q: 'Do I get the creator’s memory or files when I add a bot?', a: 'No. xAI’s docs say a public link shares the bot’s identity, description, skills and routines, not its memory, logins, conversation history or files.' },
+  { q: 'Do I get the creator’s logins or chats when I add a bot?', a: 'No. xAI’s docs say a public link shares the bot’s identity, description, skills and routines, and that you never get the owner’s computer, logins or conversation history.' },
   { q: 'Can the creator see what I do with my copy?', a: 'Adding a bot gives you a copy of its setup. Nothing in xAI’s docs says the creator gets access to your copy or your account.' },
   { q: 'Why does a share link stop working?', a: 'xAI says deleting a bot turns its link off. If a link on GrokBotHQ no longer opens, the creator most likely deleted the bot; <a href="/submit/">tell us</a> and we will take the listing down.' },
   { q: 'Is adding a bot the same as accepting terms?', a: 'Yes. xAI notes that adding a template accepts the third-party bot terms, and that templates are made by other users, not by Grok Bot.' },
@@ -22,7 +22,7 @@ const faq = [
   title="How to add a Grok bot from a share link | GrokBotHQ"
   description="Add a shared Grok bot in five steps: open the share link, preview it on x.ai, add your own copy in the Grok Bot app, then check its setup."
   h1="How to add a Grok bot"
-  lede="Open the bot’s share link, look at the preview on x.ai, and add it in the Grok Bot app. You get your own copy of its setup; its memory, logins and files stay with the creator."
+  lede="Open the bot’s share link, look at the preview on x.ai, and add it in the Grok Bot app. You get your own copy of its setup; the creator’s logins and conversation history stay with them."
   updated={s.latest}
   faq={faq}
   sources={[{ label: 'Grok Bot docs: Bots (docs.grok.com)', url: DOCS }]}
@@ -32,7 +32,7 @@ const faq = [
   <ol>{steps.map((t) => <li>{t}</li>)}</ol>
 
   <h2>What you get</h2>
-  <p>A shared link carries the bot’s identity, description, skills and routines. Your copy starts with those and nothing else: no memory, logins, conversation history or files from the person who made it.</p>
+  <p>A shared link carries the bot’s identity, description, skills and routines. xAI says you never get the owner’s computer, logins or conversation history.</p>
 
   <h2>What to check first</h2>
   <p>Templates are made by other users, and adding one accepts the third-party bot terms. Before you add a bot, read what it does on its GrokBotHQ page, open the original X post, and skip any bot that wants access it does not need.</p>

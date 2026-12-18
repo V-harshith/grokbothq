@@ -22,7 +22,7 @@ const hubs = HUBS.map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'All bots', href: page > 1 ? '/marketplace/' : undefined }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])];
 const graph = [collectionPage(href(page), title, description), breadcrumbList(crumbs), itemList(docs.map((d) => ({ url: templateUrlOf(d), name: d.data.name })))];
 ---
-<BaseLayout title={title} description={description} graph={graph} prev={page > 1 ? href(page - 1) : undefined} next={page < total ? href(page + 1) : undefined}>
+<BaseLayout title={title} description={description} graph={graph} prev={page > 1 ? href(page - 1) : undefined} next={page < total ? href(page + 1) : undefined} robots={page > 1 ? 'noindex, follow' : undefined}>
   <div class="hq-wrap" style="padding-block: 2.5rem 1rem">
     <Crumbs items={crumbs} />
     <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4vw, 3.25rem)">{page === 1 ? 'Every Grok bot in the directory' : `All Grok bots, page ${page}`}</h1>

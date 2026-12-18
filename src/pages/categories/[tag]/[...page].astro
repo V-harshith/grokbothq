@@ -30,7 +30,7 @@ const description = clampDescription(page === 1
   ? `${n(f.count)} Grok bots for ${T}, from ${n(f.creators)} creators on X. ${hub.blurb}`
   : `Page ${page} of ${total}: more Grok bots for ${T}, each linked to the X post it was shared in.`);
 const examples = set.slice(0, 3).map((d) => `<a href="${templateUrlOf(d)}">${d.data.name.replace(/</g, '&lt;')}</a>`);
-const answer = `GrokBotHQ lists <strong>${n(f.count)} Grok bots for ${T}</strong>, shared on X by ${n(f.creators)} different people (${share}% of the directory). ${f.scheduled ? `${n(f.scheduled)} of them run on a schedule; the rest run when you ask.` : 'They run when you ask them.'}${f.topTools.length ? ` The tools they connect to most are ${f.topTools.join(', ')}.` : ''} The newest are ${examples.join(', ')}.`;
+const answer = `GrokBotHQ lists <strong>${n(f.count)} Grok bots for ${T}</strong>, shared on X by ${n(f.creators)} different people (${share === 0 ? "under 1" : share}% of the directory). ${f.scheduled === f.count ? "All of them run on a schedule." : f.scheduled ? `${n(f.scheduled)} of them run on a schedule; the rest run when you ask.` : 'They run when you ask them.'}${f.topTools.length ? ` The tools they connect to most are ${f.topTools.join(', ')}.` : ''} The newest are ${examples.join(', ')}.`;
 const others = HUBS.filter((h) => h.tag !== hub.tag && h.group === hub.group).map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).filter((h) => h.count >= 12);
 const faq = [
   { q: `How many Grok bots are there for ${T}?`, a: `${n(f.count)} as of the last update, out of ${n(all.length)} bots in the directory. The count changes as people share new ones on X.` },

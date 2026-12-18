@@ -19,7 +19,7 @@ const topics = hubs.filter((h) => h.group === 'topic').sort((a, b) => b.count - 
 const faq = [
   { q: 'What is a Grok bot?', a: `A Grok bot is an assistant you set up in xAI's Grok Bot app with a name, a job and its own routines, such as a morning brief or a weekly report. Owners can share a bot as a template link, and anyone with the app can add a copy to their own account. GrokBotHQ lists ${n(s.bots)} of those shared bots.` },
   { q: 'Where do the bots on GrokBotHQ come from?', a: `Every bot here was shared publicly on X by the person who built it. Each page links to that X post and to the bot's own Add to Grok link, so you can check the source before you add anything. ${n(s.creators)} different people have shared the bots listed today.` },
-  { q: 'How do I add a Grok bot from this site?', a: 'Open a bot, read what it does, then press Add to Grok. The link opens the bot\'s preview on x.ai, and from there you add it in the Grok Bot app. You get your own copy: the creator never sees your conversations, memory or logins. See <a href="/guides/add-a-grok-bot/">how to add a Grok bot</a>.' },
+  { q: 'How do I add a Grok bot from this site?', a: 'Open a bot, read what it does, then press Add to Grok. The link opens the bot\'s preview on x.ai, and from there you add it in the Grok Bot app. You get your own copy of the bot’s setup. See <a href="/guides/add-a-grok-bot/">how to add a Grok bot</a>.' },
   { q: 'What are the most common Grok bot use cases?', a: `Counted across this directory, the biggest groups are ${jobs.slice(0, 3).map((h) => `${h.topic} (${n(h.count)} bots)`).join(', ')}. By topic, ${topics.slice(0, 3).map((h) => `${h.topic} (${n(h.count)})`).join(', ')} lead. The full breakdown is on <a href="/use-cases/">Grok bot use cases</a>.` },
   { q: 'Is GrokBotHQ made by xAI?', a: 'No. GrokBotHQ is an independent directory. Bots are made by their creators, not by xAI or by GrokBotHQ, so read each one before you add it.' },
   { q: 'Can I use the directory from code or an AI agent?', a: 'Yes. There is a free static JSON API, an RSS feed and an llms.txt file. See <a href="/agent/">GrokBotHQ for agents</a>.' },
@@ -35,7 +35,7 @@ const graph = [
   <section class="hq-wrap" style="padding-block: clamp(2.5rem, 7vw, 6rem) 2.5rem">
     <p class="hq-kicker"><b>The Grok bot marketplace</b> · updated {fmtDate(s.latest)}</p>
     <h1 class="hq-h1 mt-4" style="max-inline-size: 15ch">{n(s.bots)} Grok bots, <em>each traced to the post it came from.</em></h1>
-    <p class="hq-lede mt-5">People build bots in xAI's Grok Bot app and share them on X. We collect the ones with a public post and a working share link, sort them by what they do, and link you straight to both.</p>
+    <p class="hq-lede mt-5">People build bots in xAI's Grok Bot app and share them on X. We collect the ones with a public post and a share link, sort them by what they do, and link you straight to both.</p>
     <form class="hq-search mt-7" action="/search/" method="get" role="search">
       <label class="sr-only" for="q">Search Grok bots</label>
       <input id="q" name="q" type="search" placeholder="Try “inbox”, “morning brief”, “crypto”…" autocomplete="off" />

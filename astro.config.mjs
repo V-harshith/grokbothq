@@ -34,6 +34,9 @@ export default defineConfig({
         const path = pathOf(page);
         if (path.includes('/dev/') || path.includes('/page/')) return false;
         if (path.startsWith('/api/') || path.startsWith('/og/')) return false;
+        // Bot pages are thin (a creator's short description plus shared boilerplate), so they
+        // stay out of the sitemap and carry noindex until each one has real information.
+        if (/^\/marketplace\/[^/]+\/$/.test(path)) return false;
         return !SITEMAP_NOINDEX.has(path);
       },
     }),
