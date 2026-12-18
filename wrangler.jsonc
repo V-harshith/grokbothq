@@ -15,7 +15,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/subscribe", "/api/submit"]
-  }
-  // To switch the forms on, create a free D1 database and add:
-  // "d1_databases": [{ "binding": "DB", "database_name": "grokbothq", "database_id": "<id>" }]
+  },
+  // Free D1 database for the email signup and bot/sponsor forms (tables in worker/schema.sql).
+  "d1_databases": [{ "binding": "DB", "database_name": "grokbothq", "database_id": "5d5466c3-9b16-439b-b753-63a9cbdd6158" }]
 }
