@@ -12,7 +12,7 @@
 
 .hq-h1 {
   font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(2.25rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -0.04em; color: var(--color-text);
+  font-size: clamp(2.25rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; color: var(--color-text);
   text-wrap: balance;
 }
 .hq-h1 em { font-style: normal; font-weight: 600; color: var(--color-accent-ink); }

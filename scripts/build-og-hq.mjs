@@ -12,8 +12,8 @@ const token = (name) => tokens.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{3,8})
 const BG = token('--color-bg'), INK = token('--color-text'), MUTED = token('--color-text-muted'), ACCENT = token('--color-accent');
 const f = (p) => readFileSync(join('node_modules/@fontsource', p));
 const fonts = [
-  { name: 'sans', data: f('geist/files/geist-latin-400-normal.woff'), weight: 400, style: 'normal' },
-  { name: 'sans', data: f('geist/files/geist-latin-600-normal.woff'), weight: 600, style: 'normal' },
+  { name: 'sans', data: f('space-grotesk/files/space-grotesk-latin-400-normal.woff'), weight: 400, style: 'normal' },
+  { name: 'sans', data: f('space-grotesk/files/space-grotesk-latin-600-normal.woff'), weight: 600, style: 'normal' },
   { name: 'mono', data: f('geist-mono/files/geist-mono-latin-500-normal.woff'), weight: 500, style: 'normal' },
 ];
 const el = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.flat() } });
