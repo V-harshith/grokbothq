@@ -1,0 +1,103 @@
+---
+// /templates/: the page for "grok bot templates". Every fact about templates comes from xAI's
+// Grok Bot docs; every bot listed is a real entry from content/templates, picked by hand.
+import Guide from '../../components/hq/Guide.astro';
+import { bots, stats, n, fmtDate, templateUrlOf } from '../../lib/hq';
+
+const all = await bots();
+const s = stats(all);
+const DOCS = 'https://docs.grok.com/grok-bot/bots';
+
+// Hand-picked. Rule: the bot is live, its description is complete (not cut off mid-sentence),
+// and it either connects to an app or runs on a schedule. Four per job.
+const GROUPS: Array<{ h: string; slugs: string[] }> = [
+  { h: 'Email, calendar and meetings', slugs: ['inbox-zero-3', 'subscription-killer', 'zoombot', 'family-desk-2'] },
+  { h: 'Research and news', slugs: ['balanced-news-desk', 'hunter-intel-digest', 'competitor-ads-desk', 'personal-university'] },
+  { h: 'Money and investing', slugs: ['swipe-smart', 'rebook-radar', 'zerodha-portfolio-bot', 'volatility-news-alert-bot'] },
+  { h: 'X, YouTube and Instagram', slugs: ['x-algorithm-watcher', 'youtube-daily-playlist', 'x-growth-operator-2', 'instagram-analyst'] },
+  { h: 'Code and websites', slugs: ['website-checkup', 'github-repo-watcher', 'jira-sync', 'claude-to-grok-converter'] },
+  { h: 'Meals, fitness and family', slugs: ['crockbot', 'meal-plan-bot', 'schedule-aware-fitness-coach', 'family-command-center'] },
+];
+const bySlug = new Map(all.map((d) => [d.data.slug, d]));
+const groups = GROUPS.map((g) => ({
+  h: g.h,
+  items: g.slugs.map((slug) => {
+    const d = bySlug.get(slug);
+    if (!d) throw new Error(`/templates/: bot "${slug}" is not in the directory`);
+    return d;
+  }),
+}));
+const picked = groups.reduce((t, g) => t + g.items.length, 0);
+const runs = (tags: string[]) => (tags.includes('scheduled') ? 'Runs on a schedule' : 'Runs when you ask');
+
+const addSteps = [
+  'Open the template link the creator shared. It opens a preview on x.ai.',
+  'Choose Add to Grok Bot, or Import Bot if that is the button you see.',
+  'Finish adding it in the Grok Bot app. The copy lands in your own account.',
+];
+const shareSteps = [
+  'Open the chat with your bot and click its name at the top to open its details.',
+  'Choose Share, then Create a copy. The bot builds a template and posts it in the chat.',
+  'On the template card, choose Publish, then Copy link.',
+  'Send the link to whoever should get it, or post it on X.',
+];
+
+const faq = [
+  { q: 'What is a Grok bot template?', a: 'A template is a shareable copy of a Grok bot. xAI’s docs say a public template link exposes the bot’s shared configuration: “its identity, description, skills, and routines.” Adding one creates a copy on your own account.' },
+  { q: 'Where do I find Grok bot templates?', a: `In Grok, open Connect apps in the sidebar and choose Bot templates. People also post template links on X. GrokBotHQ collects ${n(all.length)} of those links in the <a href="/marketplace/">directory</a>, each with the post it came from.` },
+  { q: 'Is it safe to add a template?', a: 'xAI says templates are made by other users, not by Grok Bot, and that adding one accepts the third-party bot terms shown at that point. Read what the preview shows before you add it. The copy goes on your own account.' },
+  { q: 'Why did a template link stop working?', a: 'The creator turned it off. xAI’s docs say Delete Template turns off the link, and deleting the bot also deletes any template shared from it.' },
+  { q: 'How do I share my own bot as a template?', a: 'Open the bot’s details, choose Share, then Create a copy, then Publish and Copy link on the template card. On iPhone and Android, open the bot’s menu and choose Share as Template. Remove API keys, internal URLs and customer data first.' },
+  { q: 'Can my team keep templates private?', a: 'Yes. xAI says a new template link is public, but Enterprise teams start with template sharing limited to the team, and a team-only link opens only for members of the team.' },
+];
+---
+<Guide
+  path="/templates/"
+  title="Grok bot templates: 24 real ones to add to Grok, and how | GrokBotHQ"
+  description="What a Grok bot template is, how to add one or share your own, and 24 real templates picked from 4,000+ shared on X, each with its creator and link."
+  h1="Grok bot templates"
+  lede={`A Grok bot template is a public copy of someone’s bot: its name, description, skills and routines. You open the link, choose Add to Grok Bot, and get your own copy. Below are ${picked} templates picked by hand from the ${n(all.length)} on GrokBotHQ.`}
+  updated={s.latest}
+  faq={faq}
+  sources={[{ label: 'Grok Bot docs: Bots (docs.grok.com)', url: DOCS }]}
+  howTo={{ name: 'How to add a Grok bot template', steps: addSteps }}
+>
+  <h2>What a template gives you</h2>
+  <p>xAI’s docs describe a bot as “a durable AI teammate with a name, a job, its own conversation, and working context.” A template is how one person hands that setup to another. A public template link “exposes the Bot’s shared configuration: its identity, description, skills, and routines.”</p>
+  <p>Adding a template “creates a copy on the recipient’s account.” The sharing goes one way: xAI says recipients “never get your computer, logins, or conversation history.” xAI’s docs do not say whether app connections come along, so expect to connect Gmail, Calendar or any other app yourself.</p>
+
+  <h2>How to add a Grok bot template</h2>
+  <ol>{addSteps.map((t) => <li>{t}</li>)}</ol>
+  <p>To browse templates inside Grok instead, open Connect apps in the sidebar and choose Bot templates. You need the Grok Bot app to finish adding one.</p>
+
+  <h2>{picked} templates worth starting from</h2>
+  <p>We filtered the directory to bots that are live, have a complete description, and either connect to an app or run on a schedule. Then we read those and picked four per job. Each description is what the creator says the bot does; we have not run these bots ourselves. Directory as of {fmtDate(s.latest)}.</p>
+
+  {groups.map((g) => (
+    <section>
+      <h3>{g.h}</h3>
+      <ul>
+        {g.items.map((d) => (
+          <li>
+            <strong><a href={templateUrlOf(d)}>{d.data.name}</a></strong>: {d.data.description}
+            {' '}<span style="color:var(--hq-muted, inherit)">{[runs(d.data.tags), ...(d.data.integrations ?? [])].join(' · ')} · shared by <a href={d.data.sharer.url} rel="nofollow noopener" target="_blank">@{d.data.sharer.handle}</a></span>
+            {d.data.share_url && <> · <a href={d.data.share_url} rel="nofollow noopener" target="_blank">Add to Grok ↗</a></>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p>Looking for something else? Browse all {n(all.length)} in the <a href="/marketplace/">directory</a>, by <a href="/use-cases/">use case</a> or by <a href="/categories/">category</a>.</p>
+
+  <h2>Before you add one</h2>
+  <ul>
+    <li>Templates are made by other people. xAI says they are “created by other users, not by Grok Bot,” and adding one “accepts the third-party bot terms shown at that point.”</li>
+    <li>Read the description, skills and routines in the preview before you choose Add. If the bot sends mail, posts or spends money, check that it asks you first.</li>
+    <li>A link can stop working at any time. Deleting a template, or the bot it came from, turns the link off.</li>
+  </ul>
+
+  <h2>How to turn your own bot into a template</h2>
+  <ol>{shareSteps.map((t) => <li>{t}</li>)}</ol>
+  <p>On iPhone and Android, open the bot’s menu and choose Share as Template. A new template link is public, so first remove what xAI lists: “API keys, internal URLs, customer data, and anything else you would not put in a public document.” When you change the bot later, choose Update template to push your latest changes to the shared copy. Delete Template turns the link off.</p>
+  <p>Shared yours on X? <a href="/submit/">Submit it</a> and it can be listed here.</p>
+</Guide>
