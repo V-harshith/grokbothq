@@ -11,14 +11,14 @@
 .hq-kicker b { color: var(--color-accent-ink); font-weight: 500; }
 
 .hq-h1 {
-  font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 144;
-  font-size: clamp(2.25rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -0.025em; color: var(--color-text);
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2.25rem, 5.2vw, 4.25rem); line-height: 1.02; letter-spacing: -0.04em; color: var(--color-text);
   text-wrap: balance;
 }
-.hq-h1 em { font-style: italic; font-weight: 400; color: var(--color-accent-ink); }
+.hq-h1 em { font-style: normal; font-weight: 600; color: var(--color-accent-ink); }
 .hq-h2 {
-  font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 72;
-  font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance;
 }
 .hq-h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; }
 .hq-lede { font-size: 1.125rem; line-height: 1.6; color: var(--color-text-muted); max-inline-size: 62ch; }
