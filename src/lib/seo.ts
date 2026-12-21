@@ -22,9 +22,9 @@ export function clampDescription(value: string, max = 155): string {
 
 export const META = {
   home: {
-    title: 'GrokBotHQ: the Grok bot marketplace, with every bot traced to its X post',
+    title: 'GrokBotHQ: the Grok bot marketplace and directory',
     description:
-      'Browse thousands of Grok bots people shared on X. Each one links to the original post and its Add to Grok link. Search by job, topic or the tool it uses.',
+      'An independent directory of Grok bots that people shared on X. Every bot links to its original post and its Add to Grok link. Browse by job, topic or the app it uses.',
   },
   marketplace: {
     title: 'All Grok bots: the full Grok bot directory | GrokBotHQ',
@@ -34,7 +34,7 @@ export const META = {
   useCases: {
     title: 'Grok bot use cases: what people actually use Grok bots for | GrokBotHQ',
     description:
-      'The most common Grok bot use cases, counted from thousands of bots shared on X, with real examples you can add in one click.',
+      'The most common Grok bot use cases, counted from thousands of bots shared on X, with three hand-picked bots for each one.',
   },
   categories: {
     title: 'Grok bot categories: browse by job, topic and audience | GrokBotHQ',

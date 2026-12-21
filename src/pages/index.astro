@@ -33,9 +33,9 @@ const graph = [
 ---
 <BaseLayout title={META.home.title} description={META.home.description} graph={graph}>
   <section class="hq-wrap" style="padding-block: clamp(2.5rem, 7vw, 6rem) 2.5rem">
-    <p class="hq-kicker"><b>The Grok bot marketplace</b> · updated {fmtDate(s.latest)}</p>
+    <p class="hq-kicker"><b>The Grok bot marketplace and directory</b> · updated {fmtDate(s.latest)}</p>
     <h1 class="hq-h1 mt-4" style="max-inline-size: 15ch">{n(s.bots)} Grok bots, <em>each traced to the post it came from.</em></h1>
-    <p class="hq-lede mt-5">People build bots in xAI's Grok Bot app and share them on X. We collect the ones with a public post and a share link, sort them by what they do, and link you straight to both.</p>
+    <p class="hq-lede mt-5"><strong>GrokBotHQ is an independent directory of {n(s.bots)} Grok bots that {n(s.creators)} people shared publicly on X.</strong> We list a bot only when it has a public X post and an Add to Grok link, and every bot page links to both so you can check where it came from before you add it. Newest bot added {fmtDate(s.latest)}.</p>
     <form class="hq-search mt-7" action="/search/" method="get" role="search">
       <label class="sr-only" for="q">Search Grok bots</label>
       <input id="q" name="q" type="search" placeholder="Try “inbox”, “morning brief”, “crypto”…" autocomplete="off" />

@@ -7,6 +7,7 @@ import Faq from '../../../components/hq/Faq.astro';
 import Newsletter from '../../../components/hq/Newsletter.astro';
 import { HUBS, bots, botsWithTag, pages, setFacts, hubUrl, integrationUrl, n, templateUrlOf, PAGE_SIZE } from '../../../lib/hq';
 import { breadcrumbList, collectionPage, itemList, clampDescription } from '../../../lib/seo';
+import { BEST } from '../../../lib/picks';
 
 export async function getStaticPaths() {
   const all = await bots();
@@ -25,17 +26,31 @@ const all = await bots();
 const f = setFacts(set);
 const share = Math.round((f.count / all.length) * 100);
 const T = hub.topic;
-const title = page === 1 ? `${hub.h1}: ${n(f.count)} bots shared on X | GrokBotHQ` : `${hub.h1}, page ${page} of ${total} | GrokBotHQ`;
+const best = BEST[hub.tag];
+if (!best) throw new Error(`No picks for category "${hub.tag}" in src/lib/picks.ts`);
+const picks = best.picks.map((p) => {
+  const d = set.find((x) => x.data.slug === p.slug);
+  if (!d) throw new Error(`Pick "${p.slug}" is not a live bot in category "${hub.tag}"`);
+  return { d, why: p.why };
+});
+const heading = page === 1 ? best.best : hub.h1;
+const title = page === 1 ? `${best.best}: 3 picks from ${n(f.count)} on X | GrokBotHQ` : `${hub.h1}, page ${page} of ${total} | GrokBotHQ`;
 const description = clampDescription(page === 1
-  ? `${n(f.count)} Grok bots for ${T}, from ${n(f.creators)} creators on X. ${hub.blurb}`
+  ? `Our 3 picks from ${n(f.count)} Grok bots for ${T} shared on X: ${picks.map((p) => p.d.data.name).join(', ')}. ${hub.blurb}`
   : `Page ${page} of ${total}: more Grok bots for ${T}, each linked to the X post it was shared in.`);
 const examples = set.slice(0, 3).map((d) => `<a href="${templateUrlOf(d)}">${d.data.name.replace(/</g, '&lt;')}</a>`);
+const allQualify = picks.every((p) => (p.d.data.integrations ?? []).length > 0 || p.d.data.tags.includes('scheduled'));
+const rule = allQualify ? 'connects to a named app or runs on a schedule' : 'does one clearly described job';
+const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const pickLinks = picks.map((p) => `<a href="${templateUrlOf(p.d)}">${esc(p.d.data.name)}</a>`);
+const shortAnswer = `${hub.blurb} Of the <strong>${n(f.count)} Grok bots for ${T}</strong> that people have shared on X, our three picks are ${pickLinks[0]}, ${pickLinks[1]} and ${pickLinks[2]}. Each one ${rule}, and each links to the X post it came from.`;
 const answer = `GrokBotHQ lists <strong>${n(f.count)} Grok bots for ${T}</strong>, shared on X by ${n(f.creators)} different people (${share === 0 ? "under 1" : share}% of the directory). ${f.scheduled === f.count ? "All of them run on a schedule." : f.scheduled ? `${n(f.scheduled)} of them run on a schedule; the rest run when you ask.` : 'They run when you ask them.'}${f.topTools.length ? ` The tools they connect to most are ${f.topTools.join(', ')}.` : ''} The newest are ${examples.join(', ')}.`;
 const others = HUBS.filter((h) => h.tag !== hub.tag && h.group === hub.group).map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).filter((h) => h.count >= 12);
 const faq = [
   { q: `How many Grok bots are there for ${T}?`, a: `${n(f.count)} as of the last update, out of ${n(all.length)} bots in the directory. The count changes as people share new ones on X.` },
+  { q: `What are the best Grok bots for ${T}?`, a: `Our picks are ${picks.map((p) => `<a href="${templateUrlOf(p.d)}">${esc(p.d.data.name)}</a>`).join(', ')}. We chose them from live bots with a complete description, and we wrote each reason from the creator's own description. We have not run them ourselves.` },
   { q: `Which tools do Grok bots for ${T} work with?`, a: f.topTools.length ? `Most often ${f.topTools.map((t) => `<a href="${integrationUrl(t)}">${t}</a>`).join(', ')}. Each bot page lists what it connects to, so check before you add it.` : 'Most of these bots work inside Grok on their own and do not name an outside tool. Each bot page lists anything it connects to.' },
-  { q: `How do I add one of these bots?`, a: 'Open the bot, press Add to Grok, and add it from its preview in the Grok Bot app. You get your own copy; the creator never sees your chats, memory or logins. <a href="/guides/add-a-grok-bot/">Full steps</a>.' },
+  { q: `How do I add one of these bots?`, a: 'Open the bot, press Add to Grok, and add it from its preview in the Grok Bot app. Adding a shared template creates a copy on your own account, as xAI\'s docs put it. <a href="/guides/add-a-grok-bot/">Full steps</a>.' },
 ];
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Categories', href: '/categories/' }, { label: T.replace(/^./, (c) => c.toUpperCase()), href: page > 1 ? hubUrl(hub.tag) : undefined }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])];
 const graph = [
@@ -48,9 +63,20 @@ const graph = [
 <BaseLayout title={title} description={description} graph={graph} robots={page > 1 ? 'noindex,follow' : undefined} prev={page > 1 ? hubUrl(hub.tag, page - 1) : undefined} next={page < total ? hubUrl(hub.tag, page + 1) : undefined}>
   <div class="hq-wrap" style="padding-block: 2.5rem 1rem" data-pagefind-body>
     <Crumbs items={crumbs} />
-    <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4.2vw, 3.4rem); max-inline-size: 20ch">{hub.h1}{page > 1 ? `, page ${page}` : ''}</h1>
-    {page === 1 && <p class="hq-lede mt-4">{hub.blurb}</p>}
-    {page === 1 && <p class="mt-5 text-base" style="max-inline-size:68ch;line-height:1.7" set:html={answer} />}
+    <h1 class="hq-h1 mt-4" style="font-size: clamp(2rem, 4.2vw, 3.4rem); max-inline-size: 20ch">{heading}{page > 1 ? `, page ${page}` : ''}</h1>
+    {page === 1 && <p class="hq-lede mt-4" style="max-inline-size:68ch" set:html={shortAnswer} />}
+    {page === 1 && (
+      <section class="mt-8" aria-labelledby="picks">
+        <h2 id="picks" class="hq-h2">Our 3 picks</h2>
+        <ol class="mt-4" style="padding-inline-start:1.2rem;display:grid;gap:0.9rem;max-inline-size:72ch">
+          {picks.map((p) => (
+            <li style="line-height:1.6"><a class="hq-link" href={templateUrlOf(p.d)}><strong>{p.d.data.name}</strong></a> <span class="text-text-muted">by @{p.d.data.sharer.handle}</span><br />{p.why}</li>
+          ))}
+        </ol>
+        <p class="mt-4 text-sm text-text-muted" style="max-inline-size:68ch">How we picked: the bot is live, links to the X post it came from, has a complete description, and {rule}. Each reason is written from the creator’s own description. We have not run these bots ourselves.</p>
+      </section>
+    )}
+    {page === 1 && <p class="mt-8 text-base" style="max-inline-size:68ch;line-height:1.7" set:html={answer} />}
   </div>
   <div class="hq-wrap" style="padding-block-start: 1.5rem">
     <p class="hq-kicker mb-3">Showing {n((page - 1) * PAGE_SIZE + 1)}–{n((page - 1) * PAGE_SIZE + docs.length)} of {n(f.count)}, newest first</p>
