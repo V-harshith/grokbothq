@@ -9,7 +9,7 @@ import { Resvg } from '@resvg/resvg-js';
 
 const tokens = readFileSync('src/styles/tokens.css', 'utf8');
 const token = (name) => tokens.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{3,8})`))?.[1] ?? '#000000';
-const BAND = token('--color-band'), ON = token('--color-on-band'), MUTED = token('--color-on-band-muted'), ACCENT = token('--color-accent-on-band');
+const BAND = token('--color-bg'), ON = token('--color-on-band'), MUTED = token('--color-on-band-muted'), ACCENT = token('--color-accent-on-band');
 const f = (p) => readFileSync(join('node_modules/@fontsource', p));
 const fonts = [
   { name: 'display', data: f('red-hat-display/files/red-hat-display-latin-800-normal.woff'), weight: 800, style: 'normal' },
@@ -23,9 +23,9 @@ const png = async (node, w, h) => new Resvg(await satori(node, { width: w, heigh
 const count = readdirSync('content/templates').filter((x) => x.endsWith('.md')).length;
 const card = el('div', { width: 1200, height: 630, backgroundColor: BAND, padding: 72, flexDirection: 'column', justifyContent: 'space-between', fontFamily: 'text' },
   el('div', { alignItems: 'center', gap: 14 },
-    el('div', { width: 22, height: 22, borderRadius: 11, backgroundColor: ACCENT }),
+    el('div', { width: 22, height: 22, borderRadius: 11, backgroundColor: token('--color-accent') }),
     el('div', { fontFamily: 'display', fontWeight: 800, fontSize: 40, color: ON }, 'GrokBot'),
-    el('div', { fontFamily: 'display', fontWeight: 800, fontSize: 40, color: ACCENT, marginLeft: -14 }, 'HQ')),
+    el('div', { fontFamily: 'display', fontWeight: 800, fontSize: 40, color: token('--color-accent'), marginLeft: -14 }, 'HQ')),
   el('div', { flexDirection: 'column', gap: 24 },
     el('div', { fontFamily: 'display', fontSize: 74, fontWeight: 800, color: ON, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 1000 }, `${count.toLocaleString('en-US')} Grok bots, each traced to the post it came from.`),
     el('div', { fontSize: 30, color: MUTED }, 'An independent directory, sorted by job, topic and app.')),

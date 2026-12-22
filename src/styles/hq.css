@@ -1,5 +1,5 @@
-/* GrokBotHQ design layer. Oxford-blue bands at the top and foot of every page, white paper in
-   between, one magenta accent, rounded corners, Red Hat Display for headings and Red Hat Text
+/* GrokBotHQ design layer, Crimson palette. A dark red-black page, a slightly lighter band at the top
+   and foot, crimson for actions and cream for highlights, rounded corners, Red Hat Display for headings and Red Hat Text
    for everything else. Facts use tabular figures instead of a monospace face. */
 
 .hq-wrap { max-inline-size: 1180px; margin-inline: auto; padding-inline: 18px; }
@@ -37,7 +37,7 @@
 .hq-top__actions { display: flex; align-items: center; gap: 0.6rem; }
 .hq-top .hq-btn { border-color: color-mix(in srgb, var(--color-on-band) 45%, transparent); color: var(--color-on-band); }
 .hq-top .hq-btn:hover { background: var(--color-on-band); color: var(--color-band); }
-.hq-top .hq-btn--solid { background: var(--color-accent-strong); border-color: var(--color-accent-strong); color: var(--color-on-band); }
+.hq-top .hq-btn--solid { background: var(--color-accent-strong); border-color: var(--color-accent-strong); color: var(--color-accent-contrast); }
 @media (max-width: 767px) {
   .hq-top__row { flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 0.7rem; }
   .hq-nav { order: 3; flex-basis: 100%; }
@@ -66,7 +66,7 @@
 .hq-hero .hq-facts strong { color: var(--color-on-band); }
 
 /* Use-case bars: the picture on the home page */
-.hq-bars { background: var(--color-bg); color: var(--color-text); border-radius: 14px; padding: 1.4rem 1.4rem 1.1rem; box-shadow: var(--shadow-float); }
+.hq-bars { background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text); border-radius: 14px; padding: 1.4rem 1.4rem 1.1rem; box-shadow: var(--shadow-float); }
 .hq-bars h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.3; }
 .hq-bars p { font-size: 0.85rem; color: var(--color-text-muted); margin-block-start: 0.2rem; }
 .hq-bars ol { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.55rem; }
@@ -74,10 +74,9 @@
 .hq-bars a span { font-weight: 700; font-size: 0.95rem; }
 .hq-bars a small { font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--color-text-muted); }
 .hq-bars a i { grid-column: 1 / -1; display: block; block-size: 8px; border-radius: 4px; background: var(--color-surface); overflow: hidden; }
-.hq-bars a i b { display: block; block-size: 100%; border-radius: 4px; background: var(--color-band); }
-[data-theme="dark"] .hq-bars a i b { background: var(--color-accent); }
+.hq-bars a i b { display: block; block-size: 100%; border-radius: 4px; background: var(--color-accent); }
 .hq-bars a:hover span { color: var(--color-accent-ink); }
-.hq-bars a:hover i b { background: var(--color-accent); }
+.hq-bars a:hover i b { background: var(--color-accent-ink); }
 
 /* Search box */
 .hq-search { display: flex; background: var(--color-bg); border-radius: 999px; max-inline-size: 620px; padding: 5px; border: 1.5px solid var(--color-border-strong); }
@@ -158,7 +157,7 @@
 .hq-pager a, .hq-pager span { min-inline-size: 40px; min-block-size: 40px; display: inline-grid; place-items: center; padding-inline: 0.6rem;
   border-radius: 999px; border: 1px solid var(--color-border); color: var(--color-text); text-decoration: none; }
 .hq-pager a:hover { border-color: var(--color-text); }
-.hq-pager [aria-current="page"] { background: var(--color-band); color: var(--color-on-band); border-color: var(--color-band); }
+.hq-pager [aria-current="page"] { background: var(--color-accent-strong); color: var(--color-accent-contrast); border-color: var(--color-accent-strong); }
 
 /* Breadcrumbs */
 .hq-crumbs { font-size: 0.88rem; color: var(--color-text-muted); display: flex; flex-wrap: wrap; gap: 0.4rem; }
