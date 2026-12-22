@@ -15,6 +15,7 @@ const tools = INTEGRATIONS.map((t) => ({ name: t.canonical_name, count: botsWith
   .filter((t) => t.count >= 5).sort((a, b) => b.count - a.count);
 const jobs = hubs.filter((h) => h.group === 'job').sort((a, b) => b.count - a.count);
 const topics = hubs.filter((h) => h.group === 'topic').sort((a, b) => b.count - a.count);
+const bars = jobs.concat(topics).sort((a, b) => b.count - a.count).slice(0, 7);
 
 const faq = [
   { q: 'What is a Grok bot?', a: `A Grok bot is an assistant you set up in xAI's Grok Bot app with a name, a job and its own routines, such as a morning brief or a weekly report. Owners can share a bot as a template link, and anyone with the app can add a copy to their own account. GrokBotHQ lists ${n(s.bots)} of those shared bots.` },
@@ -32,8 +33,10 @@ const graph = [
 ];
 ---
 <BaseLayout title={META.home.title} description={META.home.description} graph={graph}>
-  <section class="hq-wrap" style="padding-block: clamp(2.5rem, 7vw, 6rem) 2.5rem">
-    <p class="hq-kicker"><b>The Grok bot marketplace and directory</b> · updated {fmtDate(s.latest)}</p>
+  <section class="hq-hero">
+    <div class="hq-wrap hq-hero__grid">
+      <div>
+    <p class="hq-kicker"><b>The Grok bot marketplace and directory</b></p>
     <h1 class="hq-h1 mt-4" style="max-inline-size: 15ch">{n(s.bots)} Grok bots, <em>each traced to the post it came from.</em></h1>
     <p class="hq-lede mt-5"><strong>GrokBotHQ is an independent directory of {n(s.bots)} Grok bots that {n(s.creators)} people shared publicly on X.</strong> We list a bot only when it has a public X post and an Add to Grok link, and every bot page links to both so you can check where it came from before you add it. Newest bot added {fmtDate(s.latest)}.</p>
     <form class="hq-search mt-7" action="/search/" method="get" role="search">
@@ -47,9 +50,17 @@ const graph = [
       <span><strong>{n(s.scheduled)}</strong> run on a schedule</span>
       <span><strong>{hubs.length}</strong> categories</span>
     </p>
+  </div>
+      <aside class="hq-bars" aria-labelledby="bars-h">
+        <h2 id="bars-h">What people build with Grok bots</h2>
+        <p>Bots per use case, counted from all {n(s.bots)} in the directory</p>
+        <ol>
+          {bars.map((h) => <li><a href={`/categories/${h.tag}/`}><span>{h.topic.replace(/^./, (c) => c.toUpperCase())}</span><small>{n(h.count)}</small><i><b style={`inline-size:${Math.round((h.count / bars[0].count) * 100)}%`}></b></i></a></li>)}
+        </ol>
+      </aside>
+    </div>
   </section>
 
-  <hr class="hq-rule" />
 
   <section class="hq-wrap hq-section">
     <div class="hq-section__head">

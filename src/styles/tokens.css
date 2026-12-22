@@ -1,55 +1,49 @@
+/* GrokBotHQ tokens. Oxford blue for ink and bands, white paper, one magenta accent.
+   Every colour lives here; scripts/check-contrast.mjs measures them on each build. */
 @theme static {
-  --color-bg: #F3EFE6;
-  --color-surface: #FBF8F2;
+  --color-bg: #FFFFFF;
+  --color-surface: #F3F5FA;
   --color-surface-raised: #FFFFFF;
-  --color-text: #17150F;
-  --color-text-muted: #5C5649;
-  --color-border: #DCD3C2;
-  --color-border-interactive: #857C69;
-  --color-border-strong: #857C69;
-  /* A1's Ash Amber. NON-TEXT uses only — the live dot, the mark's accent dot, the
-     active-filter tint, chip borders. TEXT NEVER SITS ON THIS TOKEN; interactive fills that
-     carry a label use --color-accent-strong below. check-contrast.mjs enforces both halves. */
-  --color-accent: #C8401F;
-  --color-accent-text: #A3321A;
-  --color-accent-ink: #A3321A;
-  /* F4 — operator direction, Stage 5B, supersedes A10/decision #18's ink.
-     The operator wants WHITE text on the primary buttons. White on #8C7A5C is 4.16:1 and
-     fails the 4.5 floor, and the floor is not negotiable — no exemption came back. So the
-     text stays white and the FILL darkens, hue-true and minimally: same HSL hue (37.5deg)
-     and same saturation (20.7%), lightness 45.5% -> 43.4%. That is a 2.1-point move, the
-     LIGHTEST value on that hue/saturation line that clears 4.5.
-       white on #867458 = 4.513:1 PASS   (was: white on #8C7A5C = 4.156:1 FAIL)
-     Headroom is deliberately thin because "lightest passing" was the instruction; if the
-     operator wants margin, #847357 is the next step down at 4.594:1 and is the only other
-     value worth considering. Operator retains the one-token overrule either way. */
-  --color-accent-strong: #A3321A;
+  --color-text: #141C33;
+  --color-text-muted: #4A5573;
+  --color-border: #DCE1EC;
+  --color-border-interactive: #6E7898;
+  --color-border-strong: #6E7898;
+  /* Magenta is for marks and fills; text in the accent uses --color-accent-ink. */
+  --color-accent: #E0115F;
+  --color-accent-text: #B30C4B;
+  --color-accent-ink: #B30C4B;
+  --color-accent-strong: #C20F52;
   --color-accent-contrast: #FFFFFF;
-  --color-youtube: #c4302b;   /* YouTube brand red — same in both themes (source-badge only) */
-  --color-accent-tint: #F8E6DE;
-  --color-success: #2F6B3A;
-  /* warn/danger keep their §4.1.2 values: Addendum A1's table does not define them, and
-     collapsing them onto accent/muted breaks §4.1.2's status map (live→accent,
-     needs-update→warn, deprecated→danger) and A1's own accent law. See BUILD-NOTES. */
+  --color-youtube: #c4302b;
+  --color-accent-tint: #FCE7EF;
+  --color-success: #1F6B45;
   --color-warn: #A16207;
-  --color-danger: #DC2626;
-  --color-focus: #C8401F;
+  --color-danger: #C81E1E;
+  --color-focus: #E0115F;
 
-  --color-partner-sage-tint: #E8F0E6;
-  --color-partner-sand-tint: #F3EBDC;
-  --color-partner-lilac-tint: #EBE8F5;
-  --color-partner-sky-tint: #E5EDF4;
-  --color-partner-blush-tint: #F5E9E7;
+  /* The deep band behind the header, the home page's first screen and the footer. */
+  --color-band: #0B1F4B;
+  --color-on-band: #FFFFFF;
+  --color-on-band-muted: #C3CCE6;
+  --color-accent-on-band: #FF6FA0;
 
-  --color-cat-bg: #ECE6DA;
-  --color-cat-text: #4A4436;
-  --color-cat-border: #D6CDBB;
-  --color-cat-solid: #17150F;
-  --color-cat-on-solid: #F3EFE6;
+  --color-partner-sage-tint: #E8F3EE;
+  --color-partner-sand-tint: #F6F0E4;
+  --color-partner-lilac-tint: #EEEBF8;
+  --color-partner-sky-tint: #E7EEFA;
+  --color-partner-blush-tint: #FBEAF0;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-cat-bg: #EEF1F8;
+  --color-cat-text: #2B3A66;
+  --color-cat-border: #D3D9E8;
+  --color-cat-solid: #0B1F4B;
+  --color-cat-on-solid: #FFFFFF;
+
+  --font-display: "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  /* No monospace on this site: facts use the text face with tabular figures. */
+  --font-mono: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
 
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -80,11 +74,10 @@
   --text-5xl--font-weight: 700;
 
   --container-site: 1180px;
-  --radius-sm: 2px;
+  --radius-sm: 6px;
   --radius-none: 0;
   --shadow-none: none;
-  /* A surface that floats over content (the header's More menu). */
-  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.12);
+  --shadow-float: 0 8px 24px rgb(11 31 75 / 0.14);
 }
 
 :root {
@@ -94,49 +87,51 @@
   --cat-border: var(--color-cat-border);
   --cat-solid: var(--color-cat-solid);
   --cat-on-solid: var(--color-cat-on-solid);
-  --container-max: 1200px;
+  --container-max: 1180px;
   --measure: 68ch;
   --section-gap-desktop: 64px;
   --section-gap-mobile: 48px;
   --page-gutter: 16px;
   --page-gutter-desktop: 24px;
   --border-width: 1px;
-  --tracking-display: -0.02em;
+  --tracking-display: -0.015em;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #12110E;
-  --color-surface: #1A1814;
-  --color-surface-raised: #211E19;
-  --color-text: #EEE8DB;
-  --color-text-muted: #A69E8D;
-  --color-border: #2F2B24;
-  --color-border-interactive: #8A8273;
-  --color-border-strong: #8A8273;
-  --color-accent: #EB6A44;
-  --color-accent-text: #F08561;
-  --color-accent-ink: #F08561;
-  /* F4: dark mode is NOT degraded. White on #C6AE85 measures 2.14:1 and would be a bad
-     regression, so dark keeps ink on the light amber at 9.18:1 — which means accent-strong
-     is simply accent here, and the shipped dark button is byte-identical to before. */
-  --color-accent-strong: #EB6A44;
-  --color-accent-contrast: #12110E;
-  --color-accent-tint: #2A1A14;
-  --color-success: #7FB98A;
+  --color-bg: #070F26;
+  --color-surface: #0E1A3A;
+  --color-surface-raised: #13214A;
+  --color-text: #EEF1F8;
+  --color-text-muted: #A9B3CF;
+  --color-border: #22305A;
+  --color-border-interactive: #7682A8;
+  --color-border-strong: #7682A8;
+  --color-accent: #FF4F8B;
+  --color-accent-text: #FF85AE;
+  --color-accent-ink: #FF85AE;
+  --color-accent-strong: #FF4F8B;
+  --color-accent-contrast: #070F26;
+  --color-accent-tint: #2A1230;
+  --color-success: #6FCF97;
   --color-warn: #EAB308;
   --color-danger: #EF4444;
-  --color-focus: #EB6A44;
+  --color-focus: #FF4F8B;
 
-  --color-partner-sage-tint: #101512;
-  --color-partner-sand-tint: #151310;
-  --color-partner-lilac-tint: #121118;
-  --color-partner-sky-tint: #0F1317;
-  --color-partner-blush-tint: #161110;
+  --color-band: #030919;
+  --color-on-band: #EEF1F8;
+  --color-on-band-muted: #A9B3CF;
+  --color-accent-on-band: #FF85AE;
 
-  --color-cat-bg: #211E19;
-  --color-cat-text: #C7BFAE;
-  --color-cat-border: #38332B;
-  --color-cat-solid: #EEE8DB;
-  --color-cat-on-solid: #12110E;
+  --color-partner-sage-tint: #0F1A17;
+  --color-partner-sand-tint: #19160F;
+  --color-partner-lilac-tint: #15122A;
+  --color-partner-sky-tint: #0E1830;
+  --color-partner-blush-tint: #22101A;
+
+  --color-cat-bg: #13214A;
+  --color-cat-text: #C9D1E8;
+  --color-cat-border: #2A3A6A;
+  --color-cat-solid: #EEF1F8;
+  --color-cat-on-solid: #070F26;
 }

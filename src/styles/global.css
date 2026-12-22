@@ -1,9 +1,9 @@
-@import "@fontsource/space-grotesk/latin-400.css";
-@import "@fontsource/space-grotesk/latin-500.css";
-@import "@fontsource/space-grotesk/latin-600.css";
-@import "@fontsource/space-grotesk/latin-700.css";
-@import "@fontsource/geist-mono/latin-400.css";
-@import "@fontsource/geist-mono/latin-500.css";
+@import "@fontsource/red-hat-display/latin-500.css";
+@import "@fontsource/red-hat-display/latin-700.css";
+@import "@fontsource/red-hat-display/latin-800.css";
+@import "@fontsource/red-hat-text/latin-400.css";
+@import "@fontsource/red-hat-text/latin-500.css";
+@import "@fontsource/red-hat-text/latin-700.css";
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./hq.css";
