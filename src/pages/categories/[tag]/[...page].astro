@@ -34,16 +34,17 @@ const picks = best.picks.map((p) => {
   return { d, why: p.why };
 });
 const heading = page === 1 ? best.best : hub.h1;
-const title = page === 1 ? `${best.best}: 3 picks from ${n(f.count)} on X | GrokBotHQ` : `${hub.h1}, page ${page} of ${total} | GrokBotHQ`;
+const k = picks.length;
+const title = page === 1 ? `${best.best}: ${k} picks from ${n(f.count)} on X | GrokBotHQ` : `${hub.h1}, page ${page} of ${total} | GrokBotHQ`;
 const description = clampDescription(page === 1
-  ? `Our 3 picks from ${n(f.count)} Grok bots for ${T} shared on X: ${picks.map((p) => p.d.data.name).join(', ')}. ${hub.blurb}`
+  ? `Our ${k} picks from ${n(f.count)} Grok bots for ${T} shared on X: ${picks.slice(0, 3).map((p) => p.d.data.name).join(', ')}${k > 3 ? ' and more' : ''}. ${hub.blurb}`
   : `Page ${page} of ${total}: more Grok bots for ${T}, each linked to the X post it was shared in.`);
 const examples = set.slice(0, 3).map((d) => `<a href="${templateUrlOf(d)}">${d.data.name.replace(/</g, '&lt;')}</a>`);
 const allQualify = picks.every((p) => (p.d.data.integrations ?? []).length > 0 || p.d.data.tags.includes('scheduled'));
 const rule = allQualify ? 'connects to a named app or runs on a schedule' : 'does one clearly described job';
 const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const pickLinks = picks.map((p) => `<a href="${templateUrlOf(p.d)}">${esc(p.d.data.name)}</a>`);
-const shortAnswer = `${hub.blurb} Of the <strong>${n(f.count)} Grok bots for ${T}</strong> that people have shared on X, our three picks are ${pickLinks[0]}, ${pickLinks[1]} and ${pickLinks[2]}. Each one ${rule}, and each links to the X post it came from.`;
+const shortAnswer = `${hub.blurb} Of the <strong>${n(f.count)} Grok bots for ${T}</strong> that people have shared on X, ${k > 3 ? `our top ${k} starts with` : 'our three picks are'} ${pickLinks[0]}, ${pickLinks[1]} and ${pickLinks[2]}. Each one ${rule}, and each links to the X post it came from.`;
 const answer = `GrokBotHQ lists <strong>${n(f.count)} Grok bots for ${T}</strong>, shared on X by ${n(f.creators)} different people (${share === 0 ? "under 1" : share}% of the directory). ${f.scheduled === f.count ? "All of them run on a schedule." : f.scheduled ? `${n(f.scheduled)} of them run on a schedule; the rest run when you ask.` : 'They run when you ask them.'}${f.topTools.length ? ` The tools they connect to most are ${f.topTools.join(', ')}.` : ''} The newest are ${examples.join(', ')}.`;
 const others = HUBS.filter((h) => h.tag !== hub.tag && h.group === hub.group).map((h) => ({ ...h, count: botsWithTag(all, h.tag).length })).filter((h) => h.count >= 12);
 const faq = [
@@ -67,7 +68,7 @@ const graph = [
     {page === 1 && <p class="hq-lede mt-4" style="max-inline-size:68ch" set:html={shortAnswer} />}
     {page === 1 && (
       <section class="mt-8" aria-labelledby="picks">
-        <h2 id="picks" class="hq-h2">Our 3 picks</h2>
+        <h2 id="picks" class="hq-h2">{k > 3 ? `Our top ${k}` : `Our ${k} picks`}</h2>
         <ol class="mt-4" style="padding-inline-start:1.2rem;display:grid;gap:0.9rem;max-inline-size:72ch">
           {picks.map((p) => (
             <li style="line-height:1.6"><a class="hq-link" href={templateUrlOf(p.d)}><strong>{p.d.data.name}</strong></a> <span class="text-text-muted">by @{p.d.data.sharer.handle}</span><br />{p.why}</li>

@@ -1,0 +1,123 @@
+---
+// "The state of Grok bots, December 2026". Every number is counted at build time from the
+// directory's own data (content/templates), limited to bots whose X post went up by the cutoff,
+// so the report keeps its numbers when later bots are added. Next month gets its own URL.
+import Guide from '../../../components/hq/Guide.astro';
+import { HUBS, bots, botsWithTag, hubUrl, integrationUrl, n, postedAt } from '../../../lib/hq';
+
+const CUTOFF = new Date('2026-12-21T23:59:59Z');
+const PATH = '/reports/state-of-grok-bots-december-2026/';
+const all = (await bots()).filter((d) => { const t = postedAt(d); return t && t <= CUTOFF; });
+const dates = all.map((d) => postedAt(d)!.getTime());
+const first = new Date(Math.min(...dates)), last = new Date(Math.max(...dates));
+const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const pct = (x: number, of = all.length) => { const p = Math.round((x / of) * 100); return p === 0 ? 'under 1%' : `${p}%`; };
+
+// By month and by week of the X post
+const monthName = (k: string) => new Date(`${k}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const byMonth = new Map<string, number>();
+const byWeek = new Map<string, number>();
+for (const t of dates) {
+  const d = new Date(t);
+  const mk = d.toISOString().slice(0, 7);
+  byMonth.set(mk, (byMonth.get(mk) ?? 0) + 1);
+  const monday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 6) % 7)));
+  const wk = monday.toISOString().slice(0, 10);
+  byWeek.set(wk, (byWeek.get(wk) ?? 0) + 1);
+}
+const months = [...byMonth.entries()].sort();
+const topMonth = [...months].sort((a, b) => b[1] - a[1])[0];
+const topWeek = [...byWeek.entries()].sort((a, b) => b[1] - a[1])[0];
+const maxMonth = Math.max(...months.map((m) => m[1]));
+
+// What they do
+const uses = HUBS.filter((h) => h.group === 'job' || h.group === 'topic')
+  .map((h) => ({ ...h, count: botsWithTag(all, h.tag).length }))
+  .sort((a, b) => b.count - a.count);
+const topUses = uses.slice(0, 8);
+const scheduled = botsWithTag(all, 'scheduled').length;
+const business = botsWithTag(all, 'business').length;
+const personal = botsWithTag(all, 'personal').length;
+
+// Apps
+const apps = new Map<string, number>();
+for (const d of all) for (const a of d.data.integrations ?? []) apps.set(a, (apps.get(a) ?? 0) + 1);
+const topApps = [...apps.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+const withApp = all.filter((d) => (d.data.integrations ?? []).length > 0).length;
+
+// Creators
+const perCreator = new Map<string, number>();
+const shown = new Map<string, string>();
+for (const d of all) { const h = d.data.sharer.handle; const key = h.toLowerCase(); if (!shown.has(key)) shown.set(key, h); perCreator.set(key, (perCreator.get(key) ?? 0) + 1); }
+const creators = perCreator.size;
+const oneBot = [...perCreator.values()].filter((v) => v === 1).length;
+const topCreators = [...perCreator.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10).map(([k, c]) => [shown.get(k)!, c] as [string, number]);
+
+const lede = `As of ${day(CUTOFF)}, GrokBotHQ lists ${n(all.length)} Grok bots that ${n(creators)} people shared publicly on X between ${day(first)} and ${day(last)}. ${monthName(topMonth[0])} was the busiest month, with ${n(topMonth[1])} of them (${pct(topMonth[1])}). The most common job is ${topUses[0].topic}, and ${n(scheduled)} bots (${pct(scheduled)}) run on a schedule.`;
+
+const faq = [
+  { q: 'How many Grok bots are there?', a: `GrokBotHQ lists ${n(all.length)} bots that were shared publicly on X by ${day(CUTOFF)}. More exist: many people never post their bots, and this count only includes bots with a public X post and an Add to Grok link.` },
+  { q: 'What do people use Grok bots for most?', a: `Counted by each bot's own name and description, the biggest groups are ${topUses.slice(0, 3).map((u) => `${u.topic} (${n(u.count)})`).join(', ')}. One bot can count in more than one group.` },
+  { q: 'Which apps do Grok bots connect to most?', a: `Of the bots whose description names an app, the most named are ${topApps.slice(0, 3).map(([a, c]) => `${a} (${n(c)})`).join(', ')}. Only ${n(withApp)} bots (${pct(withApp)}) name an app at all.` },
+  { q: 'Where does this data come from?', a: 'From GrokBotHQ’s own directory. Each bot links to the X post it was shared in, and the date in this report is the date of that post. The full list is available as JSON for developers on <a href="/agent/">GrokBotHQ for agents</a>.' },
+];
+---
+<Guide
+  path={PATH}
+  title={`The state of Grok bots, December 2026: ${n(all.length)} bots counted | GrokBotHQ`}
+  description={`${n(all.length)} Grok bots from ${n(creators)} creators on X, counted by month, job, app and creator. Original numbers from the GrokBotHQ directory, as of ${day(CUTOFF)}.`}
+  h1="The state of Grok bots, December 2026"
+  lede={lede}
+  updated="2026-12-22"
+  faq={faq}
+  sources={[
+    { label: 'GrokBotHQ directory data, as JSON (for agents and developers)', url: '/agent/' },
+    { label: 'xAI: Grok Bot templates and sharing', url: 'https://docs.grok.com/grok-bot/bots' },
+  ]}
+>
+  <h2>The numbers in one place</h2>
+  <ul>
+    <li><strong>{n(all.length)} bots</strong> shared publicly on X, from {day(first)} to {day(last)}.</li>
+    <li><strong>{n(creators)} creators.</strong> {n(oneBot)} of them ({pct(oneBot, creators)}) shared one bot.</li>
+    <li><strong>{n(scheduled)} bots ({pct(scheduled)})</strong> run on a schedule, such as a morning brief or a weekly report. The rest work when you ask.</li>
+    <li><strong>{n(business)} bots ({pct(business)})</strong> are aimed at work and business, and <strong>{n(personal)} ({pct(personal)})</strong> at personal life. Some are both.</li>
+    <li><strong>{n(withApp)} bots ({pct(withApp)})</strong> name an outside app, such as Google Calendar or GitHub, in their description.</li>
+  </ul>
+
+  <h2>When the bots were shared</h2>
+  <p>Counted by the date of each bot’s X post. {monthName(topMonth[0])} had the most, and the single busiest week began {day(new Date(`${topWeek[0]}T00:00:00Z`))}, with {n(topWeek[1])} bots.</p>
+  <ol class="hq-bars" style="box-shadow:none;border:1px solid var(--color-border);list-style:none;margin-block-start:1rem">
+    {months.map(([m, c]) => <li><a href="/marketplace/" aria-label={`${monthName(m)}: ${n(c)} bots`}><span>{monthName(m)}</span><small>{n(c)}</small><i><b style={`inline-size:${Math.round((c / maxMonth) * 100)}%`}></b></i></a></li>)}
+  </ol>
+  <p>This shows when bots in this directory were posted, not every bot ever made. A bot only appears here once someone shares it on X with a working link, and the newest bot in the directory was posted on {day(last)}. A quiet week here can mean fewer bots were shared, or that fewer were collected.</p>
+
+  <h2>What people build</h2>
+  <p>Each bot is filed by the words in its own name and description, so one bot can sit in more than one group. These are the eight biggest:</p>
+  <table>
+    <thead><tr><th>Use case</th><th>Bots</th><th>Share</th></tr></thead>
+    <tbody>{topUses.map((u) => <tr><td><a href={hubUrl(u.tag)}>{u.topic.replace(/^./, (c) => c.toUpperCase())}</a></td><td>{n(u.count)}</td><td>{pct(u.count)}</td></tr>)}</tbody>
+  </table>
+
+  <h2>The apps they connect to</h2>
+  <p>Most bots work inside Grok on their own. Among the {n(withApp)} that name an app, these come up most:</p>
+  <table>
+    <thead><tr><th>App</th><th>Bots that name it</th></tr></thead>
+    <tbody>{topApps.map(([a, c]) => <tr><td><a href={integrationUrl(a)}>{a}</a></td><td>{n(c)}</td></tr>)}</tbody>
+  </table>
+
+  <h2>Who builds them</h2>
+  <p>Most creators share a single bot. A small group shares many: these ten have the most bots in the directory.</p>
+  <table>
+    <thead><tr><th>Creator on X</th><th>Bots</th></tr></thead>
+    <tbody>{topCreators.map(([h, c]) => <tr><td><a href={`https://x.com/${h}`} rel="noopener nofollow">@{h}</a></td><td>{n(c)}</td></tr>)}</tbody>
+  </table>
+
+  <h2>How we counted</h2>
+  <ul>
+    <li>Every bot in the directory links to the X post it was shared in and to its Add to Grok link.</li>
+    <li>The date of a bot is the date of its X post, read from the post’s own ID.</li>
+    <li>Groups and apps come from each bot’s own name and description. A bot that never mentions an app is not counted for one, even if it uses it.</li>
+    <li>We have not run these bots, so the report counts what creators say their bots do, not how well they do it.</li>
+    <li>This page keeps these numbers. Next month’s report will have its own page.</li>
+  </ul>
+</Guide>

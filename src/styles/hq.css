@@ -143,6 +143,12 @@
 .hq-prose a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .hq-prose strong { font-weight: 700; }
 
+/* Tables in long-form pages */
+.hq-prose table { inline-size: 100%; border-collapse: collapse; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.hq-prose th { text-align: start; font-weight: 700; padding: 0.55rem 0.75rem 0.55rem 0; border-block-end: 1.5px solid var(--color-text); }
+.hq-prose td { padding: 0.55rem 0.75rem 0.55rem 0; border-block-end: 1px solid var(--color-border); }
+.hq-prose td + td, .hq-prose th + th { text-align: end; }
+
 /* FAQ */
 .hq-faq { display: grid; gap: 0.6rem; }
 .hq-faq details { background: var(--color-surface); border-radius: 12px; padding: 1rem 1.2rem; }

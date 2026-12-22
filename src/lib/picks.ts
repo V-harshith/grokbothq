@@ -1,4 +1,4 @@
-// Hand-picked bots for each category page. Rule: the bot is live, has an X post and an Add to Grok
+// Hand-picked bots for each category page (three each; business has a top 10). Rule: the bot is live, has an X post and an Add to Grok
 // link, a complete description, and connects to a named app or runs on a schedule (agent teams
 // excepted: few of those connect to apps). Each reason is written from the creator's own
 // description; we have not run these bots. The build fails if a slug is missing or off-category.
@@ -157,6 +157,13 @@ export const BEST: Record<string, { best: string; picks: Array<{ slug: string; w
     { slug: 'lead-desk', why: 'Catches new leads across your inbox and DMs and hands you one short list with draft follow-ups.' },
     { slug: 'chief-8', why: 'A chief-of-staff bot that keeps a Notion priorities dashboard, sends a daily brief and drafts messages for review.' },
     { slug: 'scout', why: 'Watches rival sites, search rankings and AI-answer visibility, and sends a weekly brief only when something moves.' },
+    { slug: 'commitments', why: 'Notes the promises you make in Slack, Notion and email as rows in Notion, and keeps each open until the work is done.' },
+    { slug: 'inbox-triage-2-2', why: 'Sorts Gmail or Outlook into act now, reply soon, FYI and noise, and only drafts. Nothing is sent or deleted without your yes.' },
+    { slug: 'e-mail-organizer', why: 'Labels a business Gmail by vendor, keeps PDF invoices under their own label, and reports only the mail that needs action.' },
+    { slug: 'decision-logger', why: 'Records each decision from meetings, Slack and docs with who made it and why, so you can answer why-did-we questions later.' },
+    { slug: 'buyer-radar-2', why: 'Finds people publicly asking for your service on Reddit and X, scores them, and drafts a reply for you to send yourself.' },
+    { slug: 'slacker-r-tsimhi', why: 'Three Slack digests a day with only the asks that need you, each with a reply ready to paste.' },
+    { slug: 'count', why: 'Runs a stock count: builds the count sheets, then writes the numbers to your master file only after you approve them.' },
   ] },
   investor: { best: 'Best Grok bots for investors and traders', picks: [
     { slug: 'grok-bot-6', why: 'Researches the stocks or funds you give it, from fundamentals to risks, and ranks them against each other.' },

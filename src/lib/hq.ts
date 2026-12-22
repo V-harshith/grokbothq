@@ -149,3 +149,10 @@ export function toolHasPage(all: TemplateDoc[], name: string) {
   }
   return (toolCounts.get(name) ?? 0) >= 3;
 }
+
+/** When the bot's X post went up, read from the post id (X ids carry their own timestamp). */
+export function postedAt(doc: TemplateDoc): Date | null {
+  const m = /\/status\/(\d+)/.exec(String(doc.data.source?.url ?? ''));
+  if (!m) return null;
+  return new Date(Number((BigInt(m[1]) >> 22n) + 1288834974657n));
+}
