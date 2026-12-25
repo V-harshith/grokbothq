@@ -12,6 +12,7 @@ s.push(
   '/bots /marketplace/ 301', '/new /marketplace/ 301', '/featured /marketplace/ 301', '/stats / 301', '/news / 301',
   '/faq /guides/grok-bots/ 301', '/guides /guides/grok-bots/ 301', '/terms /privacy/ 301',
   '/compare / 301', '/groups /categories/ 301', '/roundups /use-cases/ 301',
+  '/sitemap.xml /sitemap-index.xml 301',
 );
 const d = [
   '/bots/p/* /marketplace/ 301', '/new/p/* /marketplace/ 301', '/compare/* / 301', '/groups/* /categories/ 301',
